@@ -47,7 +47,7 @@ jobs:
         run: rustup show active-toolchain || rustup toolchain install
 
       - name: Instalar cargo-nextest, cargo-deny y cargo-audit
-        uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-nextest,cargo-deny,cargo-audit
 
