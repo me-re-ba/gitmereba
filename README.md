@@ -118,7 +118,8 @@ gh attestation verify gitmereba_<version>_amd64.deb --repo me-re-ba/gitmereba
 ```
 
 You need a Linux desktop (tested on Ubuntu 24.04) with an active keyring (GNOME Keyring or
-KWallet), and a fine-grained GitHub token with *Contents: Read* and *Metadata: Read*.
+KWallet), and a fine-grained GitHub token with *Contents: Read* and *Metadata: Read* (to clone an
+organisation, choose it as “Resource owner”).
 To build from source or install without root, see [`docs/compilar.md`](docs/compilar.md).
 
 ## Quick start

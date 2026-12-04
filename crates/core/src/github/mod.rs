@@ -54,6 +54,11 @@ pub trait ApiGithub {
     async fn identidad(&self) -> Result<Identidad, ErrorGithub>;
 
     /// `GET /user/orgs`: organizaciones a las que pertenece la cuenta.
+    ///
+    /// Un token fine-grained recibe en ese endpoint `200` con lista vacía (y un token
+    /// clásico sin `read:org`, `403`). Si no hay resultado, se recurre a
+    /// `GET /user/repos?affiliation=organization_member` y se devuelven los propietarios
+    /// de tipo `Organization` de los repos accesibles, sin duplicados.
     async fn organizaciones(&self) -> Result<Vec<Nombre>, ErrorGithub>;
 
     /// `GET /user/repos`: repos propios de la cuenta (incluye privados y forks).

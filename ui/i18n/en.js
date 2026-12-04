@@ -160,7 +160,7 @@ export default {
   'alta.paso.previa': 'Preview',
   'alta.paso.progreso': 'Progress',
   'alta.ayuda.titulo': 'How to create a read-only token',
-  'alta.ayuda.pasos': 'On GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Restrict it to the repository or organisation you want to clone and, under “Repository permissions”, grant read-only access to ',
+  'alta.ayuda.pasos': 'On GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Under “Resource owner” choose the organisation whose repositories you want to clone (a fine-grained token sees only one owner: your account or an organisation), select “All repositories” and, under “Repository permissions”, grant read-only access to ',
   'alta.ayuda.y': ' and ',
   'alta.ayuda.clasico': '. A classic token is also accepted if it has the permission ',
   'alta.falta_datos': 'Fill in the username, token and destination folder.',

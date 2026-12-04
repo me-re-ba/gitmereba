@@ -63,8 +63,8 @@ export default {
   alta: {
     intro: 'Tres pasos para clonar una cuenta de GitHub.',
     puntos: [
-      'Usuario: el nombre de la cuenta de GitHub que quieres clonar.',
-      'Token: créalo en GitHub → Settings → Developer settings → Fine-grained tokens, con acceso de solo lectura a «Contents» y «Metadata». Se guarda en el llavero del sistema.',
+      'Usuario: tu login de GitHub, el de quien crea el token (también cuando clonas una organización).',
+      'Token: créalo en GitHub → Settings → Developer settings → Fine-grained tokens, con acceso de solo lectura a «Contents» y «Metadata». Para clonar una organización, elige esa organización en «Resource owner». Se guarda en el llavero del sistema.',
       'Carpeta: debe estar vacía o no existir. Ahí vivirá todo lo de la cuenta (repositorios, Gitea y copias de seguridad); puedes moverla o respaldarla entera.',
       'Antes de crear nada verás qué repositorios se van a clonar y cuánto ocupan; desmarca los que no quieras.',
       'Si algo falla a mitad, repite el alta: continúa donde se quedó.',
