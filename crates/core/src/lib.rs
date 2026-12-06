@@ -1,5 +1,6 @@
 //! Lógica de gitmereba, sin interfaz.
 
+pub mod actualizaciones;
 pub mod almacen;
 pub mod avisos;
 pub mod config;
