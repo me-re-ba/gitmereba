@@ -5,6 +5,7 @@
 
 use super::en;
 use super::{Idioma, Localizable};
+use crate::actualizaciones::ErrorActualizacion;
 use crate::almacen::ErrorAlmacen;
 use crate::avisos::ErrorAvisos;
 use crate::config::ErrorConfig;
@@ -34,6 +35,7 @@ macro_rules! error_localizable {
     };
 }
 
+error_localizable!(ErrorActualizacion, en::errores::actualizaciones::texto);
 error_localizable!(ErrorSync, en::errores::sync::texto);
 error_localizable!(ErrorGithub, en::errores::github::texto);
 error_localizable!(ErrorGitea, en::errores::gitea::texto);
