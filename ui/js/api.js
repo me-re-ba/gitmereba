@@ -82,6 +82,7 @@ export const api = {
   abrirGitea: (login) => llamar('abrir_gitea', { login }),
   credencialesGitea: (login) => llamar('credenciales_gitea', { login }),
   actualizarGitea: () => llamar('actualizar_gitea'),
+  buscarActualizacion: () => llamar('buscar_actualizacion'),
   lanEstado: (login) => llamar('lan_estado', { login }),
   lanActivar: (login, host) => llamar('lan_activar', { login, host: host ?? null }),
   lanDesactivar: (login) => llamar('lan_desactivar', { login }),

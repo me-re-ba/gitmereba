@@ -24,6 +24,17 @@ install it with `sudo apt install ./gitmereba_<version>_amd64.deb`. To build it 
 install without administrator rights or pin gitmereba to the Ubuntu dock, see
 [`compilar.md`](compilar.md) (in Spanish).
 
+### Updating gitmereba
+
+In **Settings → Updates** press **Check for updates** (or run `gitmereba actualizar`). GitHub is
+queried only at that moment, and the installed version, the latest one and its notes are shown. If
+there is a newer one, a block of commands appears with a **Copy** button: close the gitmereba
+window, paste it into a terminal and confirm with your password. The block downloads the `.deb`
+and the release's `SHA256SUMS` list into a temporary directory, checks the sum, installs with
+`sudo apt install`, prints the installed version and removes the temporary directory. It includes,
+commented out, an optional `gh attestation verify` line to check the provenance too. gitmereba
+does not download or install anything by itself.
+
 ## 3. Getting started
 
 Open gitmereba (`gitmereba` with no arguments) and press **Add account**:
@@ -58,7 +69,7 @@ key.
 | **Repositories** | List with the status of each repository. Include or exclude. Local clone address. |
 | **Contingency** | Work without GitHub and send the changes back afterwards. |
 | **Activity** | Sync history and audit log. |
-| **Settings** | Interval, scope, account folder, token, local network access, removal, Gitea update. |
+| **Settings** | Interval, scope, account folder, token, local network access, removal, Gitea update, check for gitmereba updates. |
 | **About** | From the window footer. Version, licence and links; each account's Gitea version; paths and environment. “Copy for a report”. |
 
 ### Signing in to Gitea
@@ -192,6 +203,7 @@ gitmereba sync <username> | --todas [--simulacro]
 gitmereba sync <username> --repo <owner/name>               # retries a clone that failed
 gitmereba status [--json]
 gitmereba doctor                  # checks the system and each account
+gitmereba actualizar              # looks for a newer version and shows the commands to install it
 ```
 
 ## 9. Security in brief

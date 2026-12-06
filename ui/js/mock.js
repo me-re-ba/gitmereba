@@ -610,6 +610,28 @@ export async function invocar(comando, args = {}) {
     case 'credenciales_gitea':
       return { usuario: 'gitmereba-admin', password: 'ejemplo-Xk3v9QpL2mZt7RwB' };
 
+    case 'buscar_actualizacion':
+      return {
+        disponible: true,
+        instalada: '0.8.0',
+        ultima: '0.9.0',
+        notas: tx('Notas de ejemplo de la versión 0.9.0.', 'Example notes for version 0.9.0.'),
+        bloque: [
+          tx('# Cierra la ventana de gitmereba antes de instalar.', '# Close the gitmereba window before installing.'),
+          '(',
+          '  set -euo pipefail',
+          '  dir="$(mktemp -d)"',
+          "  trap 'rm -rf \"$dir\"' EXIT",
+          '  cd "$dir"',
+          '  curl -fsSLO https://github.com/me-re-ba/gitmereba/releases/download/v0.9.0/gitmereba_0.9.0_amd64.deb',
+          '  curl -fsSLO https://github.com/me-re-ba/gitmereba/releases/download/v0.9.0/SHA256SUMS',
+          '  sha256sum --ignore-missing -c SHA256SUMS',
+          '  sudo apt install ./gitmereba_0.9.0_amd64.deb',
+          '  gitmereba --version',
+          ')',
+        ].join('\n'),
+      };
+
     case 'actualizar_gitea':
       return { ok: true, version: '1.27.3' };
 

@@ -373,6 +373,75 @@ async function filaIdioma() {
   );
 }
 
+/** Tarjeta «Actualizaciones»: solo consulta; el bloque de comandos lo pega la persona. */
+function tarjetaActualizaciones() {
+  const resultado = h('div', { 'aria-live': 'polite' });
+  const boton = h(
+    'button',
+    {
+      type: 'button',
+      clase: 'btn ghost',
+      onClick: async () => {
+        const liberar = ocupar(boton, t('ajustes.actualizaciones.buscando'));
+        try {
+          const r = await api.buscarActualizacion();
+          pintar(resultado, vistaActualizacion(r));
+        } catch (error) {
+          pintar(resultado);
+          avisar(t('ajustes.actualizaciones.error', { mensaje: error?.mensaje ?? error }), 'error');
+        } finally {
+          liberar();
+        }
+      },
+    },
+    t('ajustes.actualizaciones.buscar'),
+  );
+  return h(
+    'div',
+    { clase: 'card pad mt' },
+    h('h2', null, t('ajustes.actualizaciones.titulo')),
+    h('p', { clase: 'hint' }, t('ajustes.actualizaciones.ayuda')),
+    h('div', { clase: 'row' }, boton),
+    resultado,
+  );
+}
+
+function vistaActualizacion(r) {
+  const instalada = h('p', { clase: 'hint mt' }, t('ajustes.actualizaciones.instalada', { version: r.instalada }));
+  if (!r.disponible) {
+    return [instalada, h('p', null, t('ajustes.actualizaciones.al_dia'))];
+  }
+  // Todo texto de la respuesta entra por textContent, nunca como HTML.
+  const notas = h('pre', { clase: 'pre' });
+  notas.textContent = r.notas;
+  const bloque = h('pre', { clase: 'pre' });
+  bloque.textContent = r.bloque;
+  return [
+    instalada,
+    h('p', null, t('ajustes.actualizaciones.ultima', { version: r.ultima })),
+    r.notas ? [h('h3', null, t('ajustes.actualizaciones.notas')), notas] : null,
+    h('h3', { clase: 'mt' }, t('ajustes.actualizaciones.comandos')),
+    h('p', { clase: 'hint' }, t('ajustes.actualizaciones.comandos_ayuda')),
+    h('div', { clase: 'copiable' }, bloque),
+    h(
+      'button',
+      {
+        type: 'button',
+        clase: 'btn ghost sm mt',
+        onClick: async () => {
+          try {
+            await navigator.clipboard.writeText(r.bloque);
+            avisar(t('ajustes.actualizaciones.copiado'), 'success');
+          } catch {
+            avisar(t('ajustes.actualizaciones.no_copiado'), 'warning');
+          }
+        },
+      },
+      t('ajustes.actualizaciones.copiar'),
+    ),
+  ];
+}
+
 async function panelGlobal(contenedor) {
   const datos = await api.ajustesLeer(null);
   const idioma = await filaIdioma();
@@ -408,6 +477,7 @@ async function panelGlobal(contenedor) {
       h('div', { clase: 'row between mt' }, h('span', { clase: 'hint' }, t('ajustes.tema')), crearConmutadorTema()),
       idioma,
     ),
+    tarjetaActualizaciones(),
   );
 }
 
