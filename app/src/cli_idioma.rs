@@ -145,6 +145,10 @@ const CATALOGO_EN: &[(&str, &str)] = &[
         "apparmor",
         "Prints an optional AppArmor profile for gitmereba's Gitea (it does not install it)",
     ),
+    (
+        "actualizar",
+        "Looks for a newer version and shows the commands to install it (installs nothing)",
+    ),
 ];
 
 /// Nombre del valor (`--repo <DUEÑO/NOMBRE>`) en inglés, por ruta de argumento. Los

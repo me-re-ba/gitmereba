@@ -105,6 +105,13 @@ pub enum TextoCli {
     // `apparmor`.
     ApparmorSinCuentas,
     ApparmorRutaInvalida(String),
+    // `actualizar`.
+    ActInstalada(String),
+    ActUltima(String),
+    ActAlDia,
+    ActNotas,
+    ActComandos,
+    ActError(String),
 }
 
 impl TextoCli {
@@ -169,6 +176,12 @@ fn es(t: &TextoCli) -> String {
                 .to_string()
         }
         T::ApparmorRutaInvalida(e) => format!("no se pudo generar el perfil: {e}"),
+        T::ActInstalada(v) => format!("Versión instalada: {v}"),
+        T::ActUltima(v) => format!("Última versión: {v}"),
+        T::ActAlDia => "Ya tienes la última versión.".to_string(),
+        T::ActNotas => "Notas de la versión:".to_string(),
+        T::ActComandos => "Para actualizar, pega este bloque en una terminal:".to_string(),
+        T::ActError(e) => format!("no se pudo buscar actualizaciones: {e}"),
         T::CarpetaNoAbsoluta => "la carpeta debe ser una ruta absoluta".to_string(),
         T::TokenNoRecibido => "no se ha recibido ningún token por la entrada estándar".to_string(),
         T::PedirToken => "Token de lectura de GitHub: ".to_string(),
@@ -288,6 +301,12 @@ fn en(t: &TextoCli) -> String {
                 .to_string()
         }
         T::ApparmorRutaInvalida(e) => format!("could not generate the profile: {e}"),
+        T::ActInstalada(v) => format!("Installed version: {v}"),
+        T::ActUltima(v) => format!("Latest version: {v}"),
+        T::ActAlDia => "You already have the latest version.".to_string(),
+        T::ActNotas => "Release notes:".to_string(),
+        T::ActComandos => "To update, paste this block into a terminal:".to_string(),
+        T::ActError(e) => format!("could not check for updates: {e}"),
         T::CarpetaNoAbsoluta => "the folder must be an absolute path".to_string(),
         T::TokenNoRecibido => "no token was received on standard input".to_string(),
         T::PedirToken => "GitHub read token: ".to_string(),
@@ -404,6 +423,12 @@ mod tests {
             T::NoHayCuentas,
             T::ApparmorSinCuentas,
             T::ApparmorRutaInvalida(cadena("x")),
+            T::ActInstalada(cadena("x")),
+            T::ActUltima(cadena("x")),
+            T::ActAlDia,
+            T::ActNotas,
+            T::ActComandos,
+            T::ActError(cadena("x")),
             T::CarpetaNoAbsoluta,
             T::TokenNoRecibido,
             T::PedirToken,
