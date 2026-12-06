@@ -18,6 +18,9 @@ pub(crate) struct OrganizacionDto {
 #[derive(Debug, Deserialize)]
 pub(crate) struct PropietarioDto {
     pub login: String,
+    /// `User` u `Organization`; GitHub lo envía siempre, pero se tolera su ausencia.
+    #[serde(rename = "type", default)]
+    pub tipo: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -112,6 +115,7 @@ mod tests {
             name: "gitmereba".to_string(),
             owner: PropietarioDto {
                 login: "jparga".to_string(),
+                tipo: Some("User".to_string()),
             },
             clone_url: "https://github.com/jparga/gitmereba.git".to_string(),
             private: false,

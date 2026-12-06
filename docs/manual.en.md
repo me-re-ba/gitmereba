@@ -13,7 +13,9 @@ kept in the system keyring and nothing is deleted unless you decide so.
 - Linux with a desktop (tested on Ubuntu), with `git` and `gpgv` installed.
 - An active system keyring (GNOME Keyring or KWallet).
 - A **read-only** GitHub token: GitHub → *Settings* → *Developer settings* →
-  *Fine-grained tokens* → repository permissions **Contents: Read** and **Metadata: Read**.
+  *Fine-grained tokens* → under “Resource owner” choose your account or the organisation whose
+  repositories you want to clone (a fine-grained token sees only one owner), select
+  “All repositories” and grant **Contents: Read** and **Metadata: Read**.
 
 ## 2. Installation
 
@@ -30,6 +32,14 @@ Open gitmereba (`gitmereba` with no arguments) and press **Add account**:
 2. Review the list of repositories that are going to be cloned and untick any you do not want.
 3. Press **Create account**. gitmereba downloads and verifies Gitea, configures it and creates
    the copies.
+
+Notes on organisations:
+
+- The account **username** in gitmereba is the login of whoever creates the token, not the organisation.
+- If the organisation requires approval for fine-grained tokens, the token stays pending and
+  only sees public repositories until an owner approves it.
+- To clone your personal repositories and an organisation's with a single token you need a
+  classic token with the `repo` scope (and `read:org`, recommended).
 
 If something fails halfway, repeat the account setup: it carries on where it left off. You can add as
 many accounts as you like; each one is independent.

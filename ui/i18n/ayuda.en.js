@@ -64,8 +64,8 @@ export default {
   alta: {
     intro: 'Three steps to clone a GitHub account.',
     puntos: [
-      '“GitHub username”: the name of the GitHub account you want to clone.',
-      '“Read token (PAT)”: create it on GitHub → Settings → Developer settings → Fine-grained tokens, with read-only access to “Contents” and “Metadata”. It is stored in the system keyring.',
+      '“GitHub username”: your GitHub login, the one that creates the token (also when you clone an organisation).',
+      '“Read token (PAT)”: create it on GitHub → Settings → Developer settings → Fine-grained tokens, with read-only access to “Contents” and “Metadata”. To clone an organisation, choose it as the resource owner. It is stored in the system keyring.',
       '“Destination folder”: it must be empty or not exist. Everything for the account will live there (repositories, Gitea and backups); you can move or back it up as a whole.',
       'Before anything is created you will see which repositories are going to be cloned and how much space they take; untick the ones you do not want.',
       'If something fails halfway, repeat the account setup: it carries on where it left off.',

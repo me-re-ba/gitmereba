@@ -13,7 +13,9 @@ guardan en el llavero del sistema y nada se borra sin que lo decidas tú.
 - Linux con escritorio (probado en Ubuntu), `git` y `gpgv` instalados.
 - Un llavero del sistema activo (GNOME Keyring o KWallet).
 - Un token de GitHub **de solo lectura**: GitHub → *Settings* → *Developer settings* →
-  *Fine-grained tokens* → permisos de repositorio **Contents: Read** y **Metadata: Read**.
+  *Fine-grained tokens* → en «Resource owner» elige tu cuenta o la organización cuyos
+  repositorios quieres clonar (un token fine-grained solo ve un propietario), marca
+  «All repositories» y concede **Contents: Read** y **Metadata: Read**.
 
 ## 2. Instalación
 
@@ -30,6 +32,14 @@ Abre gitmereba (`gitmereba` sin argumentos) y pulsa **Añadir cuenta**:
 1. **Usuario** de GitHub, **token** y **carpeta** de destino (vacía o inexistente).
 2. Revisa la lista de repositorios que se van a clonar y desmarca los que no quieras.
 3. Pulsa **Crear cuenta**. gitmereba descarga y verifica Gitea, lo configura y crea las copias.
+
+Notas sobre organizaciones:
+
+- El **usuario** de la cuenta en gitmereba es el login de quien crea el token, no el de la organización.
+- Si la organización exige aprobar los tokens fine-grained, el token queda pendiente y solo ve
+  repositorios públicos hasta que un owner lo apruebe.
+- Para clonar con un único token tus repositorios personales y los de una organización hace falta
+  un token clásico con permiso `repo` (y `read:org`, recomendado).
 
 Si algo falla a mitad, repite el alta: continúa donde se quedó. Puedes añadir tantas cuentas
 como quieras; cada una es independiente.

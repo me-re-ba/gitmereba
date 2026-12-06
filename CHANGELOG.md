@@ -6,6 +6,8 @@ Todos los cambios relevantes de gitmereba. Formato basado en
 
 ## [Sin publicar]
 
+## [0.10.0] - 2026-12-06
+
 ### Añadido
 
 - **Mover la carpeta de una cuenta**, desde **Ajustes → Carpeta de la cuenta** o con
@@ -24,6 +26,23 @@ Todos los cambios relevantes de gitmereba. Formato basado en
 - Un destino con espacios al principio o al final de un componente, o que es un punto de montaje,
   se rechaza; y `app.ini` no se genera con rutas así (Gitea las recortaría y arrancaría con una
   base de datos vacía en otra ruta).
+
+### Añadido (confinamiento)
+
+- Comando `gitmereba apparmor`, que genera un perfil AppArmor opcional para el Gitea de
+  gitmereba, y `gitmereba doctor` informa de si Gitea corre confinado.
+- La unidad de Gitea instalada se reescribe sola al abrir la ventana.
+
+### Corregido
+
+- Se detectan las organizaciones también con tokens fine-grained de GitHub.
+- Endurecimiento tras la revisión de seguridad (CSP con `object-src`, `sincronizar_repo` relee
+  la cuenta tras tomar el cerrojo).
+
+### Cambiado
+
+- Dependencias actualizadas (`rusqlite` 0.41, `cookie`, `url`, `pin-project-lite`, `quinn`),
+  por avisos RUSTSEC.
 
 ## [0.9.0] - 2026-10-25
 
@@ -120,7 +139,8 @@ Primera versión pública, bajo la licencia GPL-3.0-or-later.
   ejecutan en la CI.
 - **Paquete `.deb`** y `.tar.gz`, con `SHA256SUMS` y atestación de procedencia.
 
-[Sin publicar]: https://github.com/me-re-ba/gitmereba/compare/v0.9.0...HEAD
+[Sin publicar]: https://github.com/me-re-ba/gitmereba/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/me-re-ba/gitmereba/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/me-re-ba/gitmereba/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/me-re-ba/gitmereba/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/me-re-ba/gitmereba/compare/v0.7.1...v0.8.0

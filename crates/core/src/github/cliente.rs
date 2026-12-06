@@ -228,8 +228,15 @@ impl ApiGithub for ClienteGithub {
 
     async fn organizaciones(&self) -> Result<Vec<Nombre>, ErrorGithub> {
         let url = self.url_con_segmentos(&["user", "orgs"])?;
-        let dtos: Vec<OrganizacionDto> = self.paginar(url).await?;
-        Ok(dtos
+        let dtos: Vec<OrganizacionDto> = match self.paginar(url).await {
+            Ok(dtos) => dtos,
+            Err(ErrorGithub::SinPermiso) => {
+                tracing::debug!("/user/orgs sin permiso: se usa el listado de repos accesibles");
+                Vec::new()
+            }
+            Err(error) => return Err(error),
+        };
+        let mut orgs: Vec<Nombre> = dtos
             .into_iter()
             .filter_map(|dto| match Nombre::nuevo(dto.login.as_str()) {
                 Ok(nombre) => Some(nombre),
@@ -238,7 +245,37 @@ impl ApiGithub for ClienteGithub {
                     None
                 }
             })
-            .collect())
+            .collect();
+        if !orgs.is_empty() {
+            return Ok(orgs);
+        }
+
+        // Un token fine-grained recibe 200 con lista vacía en /user/orgs: las organizaciones
+        // se deducen de los propietarios de los repos a los que el token tiene acceso.
+        let mut url = self.url_con_segmentos(&["user", "repos"])?;
+        url.query_pairs_mut()
+            .append_pair("affiliation", "organization_member")
+            .append_pair("per_page", "100");
+        let repos: Vec<RepoDto> = self.paginar(url).await?;
+        for repo in repos {
+            if repo.owner.tipo.as_deref() != Some("Organization") {
+                continue;
+            }
+            match Nombre::nuevo(repo.owner.login.as_str()) {
+                Ok(nombre) => {
+                    if !orgs
+                        .iter()
+                        .any(|o| o.as_str().eq_ignore_ascii_case(nombre.as_str()))
+                    {
+                        orgs.push(nombre);
+                    }
+                }
+                Err(motivo) => {
+                    tracing::warn!(organizacion = %repo.owner.login, %motivo, "organización omitida: nombre inválido");
+                }
+            }
+        }
+        Ok(orgs)
     }
 
     async fn repos_de_usuario(&self) -> Result<Vec<RepoOrigen>, ErrorGithub> {
@@ -434,7 +471,7 @@ mod tests {
     use std::net::TcpListener;
 
     use serde_json::json;
-    use wiremock::matchers::{method, path};
+    use wiremock::matchers::{method, path, query_param};
     use wiremock::{Mock, MockServer, ResponseTemplate};
 
     use crate::modelo::IdRepo;
@@ -650,6 +687,134 @@ mod tests {
             orgs.iter().map(Nombre::as_str).collect::<Vec<_>>(),
             vec!["org1", "org2", "org3"]
         );
+    }
+
+    fn repo_json(dueno: &str, tipo: &str, nombre: &str) -> serde_json::Value {
+        json!({
+            "name": nombre,
+            "owner": {"login": dueno, "type": tipo},
+            "clone_url": format!("https://github.com/{dueno}/{nombre}.git"),
+            "private": false, "fork": false, "archived": false,
+            "default_branch": "main", "description": null, "size": 1
+        })
+    }
+
+    async fn montar_orgs_vacio(servidor: &MockServer) {
+        Mock::given(method("GET"))
+            .and(path("/user/orgs"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!([])))
+            .mount(servidor)
+            .await;
+    }
+
+    #[tokio::test]
+    async fn organizaciones_vacio_usa_los_propietarios_de_tipo_organizacion() {
+        let servidor = MockServer::start().await;
+        montar_orgs_vacio(&servidor).await;
+        Mock::given(method("GET"))
+            .and(path("/user/repos"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!([
+                repo_json("acme", "Organization", "uno"),
+                repo_json("persona", "User", "dos"),
+            ])))
+            .mount(&servidor)
+            .await;
+
+        let orgs = cliente_de(&servidor).organizaciones().await.unwrap();
+
+        assert_eq!(
+            orgs.iter().map(Nombre::as_str).collect::<Vec<_>>(),
+            vec!["acme"]
+        );
+    }
+
+    #[tokio::test]
+    async fn organizaciones_fallback_deduplica_sin_distinguir_mayusculas() {
+        let servidor = MockServer::start().await;
+        montar_orgs_vacio(&servidor).await;
+        Mock::given(method("GET"))
+            .and(path("/user/repos"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!([
+                repo_json("acme", "Organization", "uno"),
+                repo_json("otra", "Organization", "tres"),
+                repo_json("ACME", "Organization", "dos"),
+            ])))
+            .mount(&servidor)
+            .await;
+
+        let orgs = cliente_de(&servidor).organizaciones().await.unwrap();
+
+        assert_eq!(
+            orgs.iter().map(Nombre::as_str).collect::<Vec<_>>(),
+            vec!["acme", "otra"]
+        );
+    }
+
+    #[tokio::test]
+    async fn organizaciones_con_resultado_no_pide_user_repos() {
+        let servidor = MockServer::start().await;
+        Mock::given(method("GET"))
+            .and(path("/user/orgs"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!([{"login": "acme"}])))
+            .mount(&servidor)
+            .await;
+
+        let orgs = cliente_de(&servidor).organizaciones().await.unwrap();
+
+        assert_eq!(
+            orgs.iter().map(Nombre::as_str).collect::<Vec<_>>(),
+            vec!["acme"]
+        );
+        let peticiones = servidor.received_requests().await.unwrap();
+        assert!(peticiones.iter().all(|p| p.url.path() != "/user/repos"));
+    }
+
+    #[tokio::test]
+    async fn organizaciones_403_en_user_orgs_usa_el_fallback() {
+        let servidor = MockServer::start().await;
+        Mock::given(method("GET"))
+            .and(path("/user/orgs"))
+            .respond_with(ResponseTemplate::new(403).insert_header("x-ratelimit-remaining", "42"))
+            .mount(&servidor)
+            .await;
+        Mock::given(method("GET"))
+            .and(path("/user/repos"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!([repo_json(
+                "acme",
+                "Organization",
+                "uno"
+            )])))
+            .mount(&servidor)
+            .await;
+
+        let orgs = cliente_de(&servidor).organizaciones().await.unwrap();
+
+        assert_eq!(
+            orgs.iter().map(Nombre::as_str).collect::<Vec<_>>(),
+            vec!["acme"]
+        );
+    }
+
+    #[tokio::test]
+    async fn organizaciones_fallback_pide_affiliation_organization_member() {
+        let servidor = MockServer::start().await;
+        montar_orgs_vacio(&servidor).await;
+        Mock::given(method("GET"))
+            .and(path("/user/repos"))
+            .and(query_param("affiliation", "organization_member"))
+            .and(query_param("per_page", "100"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!([repo_json(
+                "acme",
+                "Organization",
+                "uno"
+            )])))
+            .expect(1)
+            .mount(&servidor)
+            .await;
+
+        let orgs = cliente_de(&servidor).organizaciones().await.unwrap();
+
+        assert_eq!(orgs.len(), 1);
     }
 
     #[tokio::test]

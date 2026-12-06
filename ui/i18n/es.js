@@ -160,7 +160,7 @@ export default {
   'alta.paso.previa': 'Previsualización',
   'alta.paso.progreso': 'Progreso',
   'alta.ayuda.titulo': 'Cómo crear un token de solo lectura',
-  'alta.ayuda.pasos': 'En GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Limita el repositorio o la organización que quieras clonar y, en «Repository permissions», concede solo lectura a ',
+  'alta.ayuda.pasos': 'En GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. En «Resource owner» elige la organización cuyos repositorios quieres clonar (un token fine-grained solo ve un propietario: tu cuenta o una organización), marca «All repositories» y, en «Repository permissions», concede solo lectura a ',
   'alta.ayuda.y': ' y ',
   'alta.ayuda.clasico': '. También se admite un token clásico con el permiso ',
   'alta.falta_datos': 'Rellena usuario, token y carpeta de destino.',
