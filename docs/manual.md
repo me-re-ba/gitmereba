@@ -25,6 +25,17 @@ Descarga el `.deb` de la página de
 permisos de administrador o fijar gitmereba al dock de Ubuntu, consulta
 [`compilar.md`](compilar.md).
 
+### Actualizar gitmereba
+
+En **Ajustes → Actualizaciones** pulsa **Buscar actualizaciones** (o ejecuta `gitmereba actualizar`).
+Se consulta GitHub solo en ese momento y se muestran la versión instalada, la última y sus notas.
+Si hay una nueva, aparece un bloque de comandos con el botón **Copiar**: ciérrate la ventana de
+gitmereba, pégalo en una terminal y confirma con tu contraseña. El bloque descarga el `.deb` y la
+lista `SHA256SUMS` de la release en un directorio temporal, comprueba la suma, instala con
+`sudo apt install`, muestra la versión instalada y borra el directorio temporal. Incluye, comentada,
+una línea opcional con `gh attestation verify` para comprobar también la procedencia. gitmereba no
+descarga ni instala nada por sí mismo.
+
 ## 3. Primeros pasos
 
 Abre gitmereba (`gitmereba` sin argumentos) y pulsa **Añadir cuenta**:
@@ -58,7 +69,7 @@ la tecla **F1**.
 | **Repositorios** | Lista con estado por repositorio. Incluir o excluir. Dirección de clonado local. |
 | **Contingencia** | Trabajar sin GitHub y devolver los cambios después. |
 | **Actividad** | Historial de sincronizaciones y registro de auditoría. |
-| **Ajustes** | Intervalo, alcance, carpeta de la cuenta, token, acceso desde la red local, baja, actualización de Gitea. |
+| **Ajustes** | Intervalo, alcance, carpeta de la cuenta, token, acceso desde la red local, baja, actualización de Gitea, búsqueda de actualizaciones de gitmereba. |
 | **Acerca de** | Desde el pie de la ventana. Versión, licencia y enlaces; versión de Gitea de cada cuenta; rutas y entorno. «Copiar para informe». |
 
 ### Entrar en Gitea
@@ -188,6 +199,7 @@ gitmereba sync <usuario> | --todas [--simulacro]
 gitmereba sync <usuario> --repo <dueño/nombre>              # reintenta un clonado que falló
 gitmereba status [--json]
 gitmereba doctor                  # comprueba el sistema y cada cuenta
+gitmereba actualizar              # busca una versión nueva y muestra los comandos para instalarla
 ```
 
 ## 9. Seguridad, en corto
