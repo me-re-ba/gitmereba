@@ -36,6 +36,8 @@ pub enum Comando {
     Doctor,
     /// Imprime un perfil de AppArmor opcional para el Gitea de gitmereba (no lo instala).
     Apparmor,
+    /// Busca una versión nueva y muestra los comandos para instalarla (no instala nada).
+    Actualizar,
 }
 
 #[derive(Debug, Subcommand)]

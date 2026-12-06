@@ -58,6 +58,7 @@ pub fn abrir(rutas: Rutas) -> Result<(), tauri::Error> {
             acciones::baja_cuenta,
             acciones::abrir_gitea,
             acciones::actualizar_gitea,
+            acciones::buscar_actualizacion,
             acciones::credenciales_gitea,
             acerca::acerca_de,
             acerca::version_gitea_cuenta,

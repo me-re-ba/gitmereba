@@ -1,5 +1,6 @@
 //! Despacho de subcomandos. Sin lógica de negocio: todo vive en `gitmereba_core`.
 
+pub mod actualizar;
 pub mod apparmor;
 pub mod cuenta;
 pub mod doctor;
@@ -63,6 +64,7 @@ pub async fn ejecutar(cli: Cli, rutas: &Rutas, idioma: Idioma) -> u8 {
         Comando::Status(args) => status::ejecutar(args, rutas).await,
         Comando::Doctor => doctor::ejecutar(rutas).await,
         Comando::Apparmor => apparmor::ejecutar(rutas),
+        Comando::Actualizar => actualizar::ejecutar(idioma).await,
     }
 }
 

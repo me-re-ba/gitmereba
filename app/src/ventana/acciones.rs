@@ -4,6 +4,7 @@
 use std::path::PathBuf;
 use std::process::Stdio;
 
+use gitmereba_core::actualizaciones::{self, ClienteGithubReleases};
 use gitmereba_core::config;
 use gitmereba_core::contingencia::{self, CredencialGitea, OrigenReconciliacion};
 use gitmereba_core::cuentas::{
@@ -20,8 +21,8 @@ use tauri_plugin_dialog::DialogExt;
 
 use super::dto_acciones::{
     AjustesCuentaEntrada, CredencialesGiteaDto, InformeSincResumen, MovimientoDto, PreviaAlta,
-    RespuestaActualizarGitea, RespuestaAjustes, RespuestaCarpeta, RespuestaOk,
-    ResultadoReconciliacion, indice_paso, payload_progreso, payload_progreso_error,
+    RespuestaActualizacion, RespuestaActualizarGitea, RespuestaAjustes, RespuestaCarpeta,
+    RespuestaOk, ResultadoReconciliacion, indice_paso, payload_progreso, payload_progreso_error,
     payload_progreso_mover, payload_progreso_sync,
 };
 use super::error::{ErrorUi, texto};
@@ -660,6 +661,24 @@ pub(super) fn abrir_en_navegador(url: &str, idioma: Idioma) -> Result<(), ErrorU
             )
         })?;
     Ok(())
+}
+
+/// Busca una versión nueva de gitmereba (solo consulta; no descarga ni instala nada).
+#[tauri::command]
+pub async fn buscar_actualizacion(
+    estado: State<'_, EstadoApp>,
+) -> Result<RespuestaActualizacion, ErrorUi> {
+    tracing::debug!(comando = "buscar_actualizacion");
+    let idioma = estado.idioma();
+    en_hilo(idioma, move || async move {
+        let cliente =
+            ClienteGithubReleases::nuevo().map_err(|error| ErrorUi::de(&error, idioma))?;
+        let busqueda = actualizaciones::buscar(&cliente)
+            .await
+            .map_err(|error| ErrorUi::de(&error, idioma))?;
+        Ok(RespuestaActualizacion::desde(busqueda, idioma))
+    })
+    .await
 }
 
 #[tauri::command]

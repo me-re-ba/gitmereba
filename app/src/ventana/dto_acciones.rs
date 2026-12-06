@@ -9,6 +9,7 @@
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
 
+use gitmereba_core::actualizaciones::Busqueda;
 use gitmereba_core::cuentas::{
     Descubrimiento, EstadoPaso, PasoAlta, ProgresoMover, ResultadoMover,
 };
@@ -25,6 +26,38 @@ pub struct RespuestaOk {
 impl RespuestaOk {
     pub fn si() -> Self {
         Self { ok: true }
+    }
+}
+
+/// `buscar_actualizacion`: versión instalada, última publicada, notas (texto plano) y el
+/// bloque de comandos. Sin novedad, `ultima` y `bloque` son `null`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct RespuestaActualizacion {
+    pub disponible: bool,
+    pub instalada: String,
+    pub ultima: Option<String>,
+    pub notas: String,
+    pub bloque: Option<String>,
+}
+
+impl RespuestaActualizacion {
+    pub fn desde(busqueda: Busqueda, idioma: Idioma) -> Self {
+        match busqueda {
+            Busqueda::AlDia { instalada } => Self {
+                disponible: false,
+                instalada: instalada.to_string(),
+                ultima: None,
+                notas: String::new(),
+                bloque: None,
+            },
+            Busqueda::Disponible(actualizacion) => Self {
+                disponible: true,
+                instalada: actualizacion.instalada.to_string(),
+                ultima: Some(actualizacion.ultima.to_string()),
+                bloque: Some(actualizacion.bloque(idioma)),
+                notas: actualizacion.notas,
+            },
+        }
     }
 }
 
@@ -285,6 +318,34 @@ pub struct CredencialesGiteaDto {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use gitmereba_core::actualizaciones::{Actualizacion, Version};
+
+    #[test]
+    fn respuesta_de_actualizacion_con_y_sin_novedad() {
+        let v = |t: &str| Version::parsear(t).expect("versión");
+        let al_dia = RespuestaActualizacion::desde(
+            Busqueda::AlDia {
+                instalada: v("1.0.0"),
+            },
+            Idioma::Es,
+        );
+        assert!(!al_dia.disponible);
+        assert_eq!((al_dia.ultima, al_dia.bloque), (None, None));
+
+        let nueva = RespuestaActualizacion::desde(
+            Busqueda::Disponible(Actualizacion {
+                instalada: v("1.0.0"),
+                ultima: v("1.1.0"),
+                notas: "x".to_string(),
+            }),
+            Idioma::En,
+        );
+        assert!(nueva.disponible);
+        assert_eq!(nueva.ultima.as_deref(), Some("1.1.0"));
+        let bloque = nueva.bloque.expect("bloque");
+        assert!(bloque.contains("gitmereba_1.1.0_amd64.deb"));
+        assert!(bloque.contains("Close the gitmereba window"));
+    }
 
     #[test]
     fn indice_paso_recorre_los_nueve_pasos_en_orden() {
