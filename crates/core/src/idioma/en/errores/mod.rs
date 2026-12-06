@@ -1,5 +1,6 @@
 //! Textos de los errores de `core`, en inglés. Un fichero por familia.
 
+pub(in crate::idioma) mod actualizaciones;
 pub(in crate::idioma) mod almacen;
 pub(in crate::idioma) mod avisos;
 pub(in crate::idioma) mod config;
