@@ -6,6 +6,8 @@ Todos los cambios relevantes de gitmereba. Formato basado en
 
 ## [Sin publicar]
 
+## [0.11.0] - 2026-12-08
+
 ### Añadido
 
 - **Actualizar desde la aplicación**: **Ajustes → Actualizaciones → Buscar actualizaciones** y
@@ -13,9 +15,22 @@ Todos los cambios relevantes de gitmereba. Formato basado en
   muestran la versión instalada, la última, las notas en texto plano y un bloque de comandos para
   pegar en la terminal: descarga el `.deb` y `SHA256SUMS` a un directorio temporal, comprueba la
   suma, instala con `sudo apt install` y limpia. Si gitmereba se ejecuta como AppImage, el bloque
-  descarga el AppImage nuevo y sustituye el fichero en su misma ruta, sin `sudo`. La etiqueta de la release se valida con un patrón
-  estricto (`vN.N.N`) y el bloque solo se construye con esa versión validada; las prereleases y los
-  borradores se ignoran. La aplicación no descarga ni instala nada por sí misma.
+  descarga el AppImage nuevo y sustituye el fichero en su misma ruta, sin `sudo`. La etiqueta de
+  la release se valida con un patrón estricto (`vN.N.N`) y el bloque solo se construye con esa
+  versión validada; las prereleases y los borradores se ignoran. La consulta solo sigue
+  redirecciones a `https` y las notas se muestran sin caracteres de control ni de formato
+  invisibles. La aplicación no descarga ni instala nada por sí misma.
+
+### Cambiado
+
+- Dependencias al día: Tauri 2.13 con gtk-rs 0.22 (deja atrás `glib` 0.18 y su aviso
+  RUSTSEC-2024-0429), notify-rust 4.19, tauri-plugin-dialog 2.9, clap, sha2, zeroize y rpassword.
+- Los README explican cómo actualizar y desinstalar, y la plantilla de errores pregunta cómo se
+  instaló gitmereba.
+
+### Seguridad
+
+- `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650 y RUSTSEC-2026-0659).
 
 ## [0.10.0] - 2026-12-06
 
@@ -150,7 +165,8 @@ Primera versión pública, bajo la licencia GPL-3.0-or-later.
   ejecutan en la CI.
 - **Paquete `.deb`** y `.tar.gz`, con `SHA256SUMS` y atestación de procedencia.
 
-[Sin publicar]: https://github.com/me-re-ba/gitmereba/compare/v0.10.0...HEAD
+[Sin publicar]: https://github.com/me-re-ba/gitmereba/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/me-re-ba/gitmereba/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/me-re-ba/gitmereba/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/me-re-ba/gitmereba/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/me-re-ba/gitmereba/compare/v0.8.0...v0.8.1
