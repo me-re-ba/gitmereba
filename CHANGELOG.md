@@ -6,6 +6,11 @@ Todos los cambios relevantes de gitmereba. Formato basado en
 
 ## [Sin publicar]
 
+### Añadido
+
+- Botón **EN**/**ES** en la barra superior para alternar entre inglés y español con un clic.
+  Igual que el selector de Ajustes, no cambia el idioma si hay cambios sin guardar.
+
 ## [0.12.0] - 2026-12-08
 
 ### Cambiado
