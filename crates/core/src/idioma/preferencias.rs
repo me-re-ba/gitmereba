@@ -12,13 +12,14 @@ use crate::config::{ErrorConfig, Rutas};
 /// no se lee nada que lo supere.
 const TAMANO_MAXIMO: u64 = 4096;
 
-/// Idioma elegido por el usuario; `Auto` sigue el entorno.
+/// Idioma elegido por el usuario: español o inglés (por defecto). Un `preferencias.toml`
+/// antiguo con `idioma = "auto"` se lee como inglés.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Preferencia {
-    #[default]
-    Auto,
     Es,
+    #[default]
+    #[serde(alias = "auto")]
     En,
 }
 
@@ -31,11 +32,11 @@ pub enum LecturaPreferencia {
 }
 
 impl LecturaPreferencia {
-    /// Preferencia efectiva: sin fichero o con fichero no válido, `Auto`.
+    /// Preferencia efectiva: sin fichero o con fichero no válido, inglés.
     pub fn preferencia(&self) -> Preferencia {
         match self {
             Self::Valida(p) => *p,
-            Self::Ausente | Self::NoValida => Preferencia::Auto,
+            Self::Ausente | Self::NoValida => Preferencia::En,
         }
     }
 }
@@ -109,7 +110,7 @@ mod tests {
         let (_dir, rutas) = rutas();
         let lectura = leer_preferencia(&rutas);
         assert_eq!(lectura, LecturaPreferencia::Ausente);
-        assert_eq!(lectura.preferencia(), Preferencia::Auto);
+        assert_eq!(lectura.preferencia(), Preferencia::En);
     }
 
     #[test]
@@ -137,7 +138,7 @@ mod tests {
             escribir(&rutas, contenido);
             let lectura = leer_preferencia(&rutas);
             assert_eq!(lectura, LecturaPreferencia::NoValida, "{contenido:.30}");
-            assert_eq!(lectura.preferencia(), Preferencia::Auto);
+            assert_eq!(lectura.preferencia(), Preferencia::En);
         }
     }
 
@@ -180,12 +181,22 @@ mod tests {
     }
 
     #[test]
-    fn fichero_sin_clave_idioma_es_auto() {
+    fn fichero_sin_clave_idioma_es_ingles() {
         let (_dir, rutas) = rutas();
         escribir(&rutas, "tema = \"oscuro\"\n");
         assert_eq!(
             leer_preferencia(&rutas),
-            LecturaPreferencia::Valida(Preferencia::Auto)
+            LecturaPreferencia::Valida(Preferencia::En)
+        );
+    }
+
+    #[test]
+    fn idioma_auto_antiguo_se_lee_como_ingles() {
+        let (_dir, rutas) = rutas();
+        escribir(&rutas, "idioma = \"auto\"\n");
+        assert_eq!(
+            leer_preferencia(&rutas),
+            LecturaPreferencia::Valida(Preferencia::En)
         );
     }
 

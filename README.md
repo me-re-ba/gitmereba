@@ -153,9 +153,10 @@ gitmereba cuenta rm <user>             # does not delete the repositories
 ## Language
 
 The app window, the built-in help, the CLI help and messages, and the manual are available in
-**English and Spanish**. The language follows your system (`LC_ALL`, `LC_MESSAGES`, `LANG`;
-English if none is set) and can be changed in Settings. The CLI subcommands and flags are in
-Spanish. Contributions, including translations, are welcome.
+**English and Spanish**. It is in English by default (it does not follow the system language)
+and you switch between English and Español in Settings → Interface language; the choice is saved
+in `preferencias.toml` and `gitmereba doctor` shows the language in use. The CLI subcommands and
+flags are in Spanish. Contributions, including translations, are welcome.
 
 ## Status
 

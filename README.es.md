@@ -158,8 +158,9 @@ gitmereba cuenta rm <usuario>          # no borra los repositorios
 ## Idioma
 
 La ventana, la ayuda integrada, la ayuda y los mensajes de la CLI y el manual están en
-**español e inglés**. El idioma sigue al sistema (`LC_ALL`, `LC_MESSAGES`, `LANG`; inglés si
-no hay ninguno) y se cambia en Ajustes. Los subcomandos y las opciones de la CLI están en
+**español e inglés**. Por defecto está en inglés (no sigue al idioma del sistema) y se cambia
+entre English y Español en Ajustes → Idioma de la interfaz; se guarda en `preferencias.toml` y
+`gitmereba doctor` muestra el idioma en uso. Los subcomandos y las opciones de la CLI están en
 español. Se agradecen contribuciones, también traducciones.
 
 ## Estado

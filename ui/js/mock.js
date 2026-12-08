@@ -5,15 +5,14 @@
 // Las formas imitan lo que documenta el contrato con la interfaz. No hay red real: los
 // `http://127.0.0.1:<puerto>` son ilustrativos (Gitea siempre escucha en local).
 
-// Idioma de la previsualización: `?idioma=en` (o `es`) en la URL; sin él, el del navegador.
+// Idioma de la previsualización: `?idioma=en` (o `es`) en la URL; sin él, inglés.
 // La preferencia solo vive en memoria: al recargar vuelve a leerse de la URL.
-let preferenciaIdioma = 'auto';
+let preferenciaIdioma = 'en';
 
 function idiomaResuelto() {
   const pedido = new URLSearchParams(globalThis.location?.search ?? '').get('idioma');
   if (pedido === 'es' || pedido === 'en') return pedido;
-  if (preferenciaIdioma !== 'auto') return preferenciaIdioma;
-  return (globalThis.navigator?.language ?? 'en').startsWith('es') ? 'es' : 'en';
+  return preferenciaIdioma;
 }
 
 // Texto simulado del backend en el idioma de la previsualización (los datos propios, como
@@ -436,7 +435,7 @@ export async function invocar(comando, args = {}) {
     case 'idioma':
       return { idioma: idiomaResuelto(), preferencia: preferenciaIdioma };
     case 'fijar_idioma':
-      if (!['auto', 'es', 'en'].includes(args.preferencia)) {
+      if (!['es', 'en'].includes(args.preferencia)) {
         throw { codigo: 'datos_invalidos', mensaje: 'invalid language' };
       }
       preferenciaIdioma = args.preferencia;

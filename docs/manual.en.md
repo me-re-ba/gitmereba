@@ -332,14 +332,13 @@ account. It does not recover by itself: you have to decide which folder is the g
 gitmereba is available in English and Spanish: the window, the built-in help, the command-line
 help and messages, and the notifications.
 
-- **Where the language comes from.** By default it follows your system, using the first of
-  `LC_ALL`, `LC_MESSAGES` and `LANG` that is set. If none of them is set, or the value is `C`
-  or `POSIX`, gitmereba uses English.
-- **Choosing it yourself.** In **Settings → Interface language** pick *Automatic (system)*,
-  *Español* or *English*. The choice is saved in `$XDG_CONFIG_HOME/gitmereba/preferencias.toml`
-  (by default `~/.config/gitmereba/preferencias.toml`) and takes priority over the system.
+- **Default language.** gitmereba starts in English. It does not follow the system language
+  and does not read `LC_ALL`, `LC_MESSAGES` or `LANG`.
+- **Changing it.** In **Settings → Interface language** choose between *English* and *Español*.
+  The choice is saved in `$XDG_CONFIG_HOME/gitmereba/preferencias.toml` (by default
+  `~/.config/gitmereba/preferencias.toml`).
 - **Checking it.** `gitmereba doctor` shows the language in use and where it comes from
-  (the preference file, an environment variable or the default).
+  (the preference file or the default).
 - **What stays in Spanish.** The subcommands and flags of the command line
   (`gitmereba cuenta add`, `--activar`). The sync history, the audit log and the logs are also
   stored in Spanish, whatever language the window is in.

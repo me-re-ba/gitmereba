@@ -34,7 +34,6 @@ pub enum NombreComprobacion {
     PerfilApparmor,
     Cuentas,
     Idioma,
-    IdiomaTemporizador,
     Cuenta { login: String, parte: ParteCuenta },
 }
 
@@ -221,28 +220,12 @@ pub enum TextoDoctor {
         idioma: Idioma,
         ruta: PathBuf,
     },
-    IdiomaVariable {
-        idioma: Idioma,
-        variable: String,
-        valor: String,
-    },
     IdiomaPorDefecto {
         idioma: Idioma,
     },
-    ConsejoFijarIdioma,
     IdiomaPreferenciaNoValida {
         idioma: Idioma,
         ruta: PathBuf,
     },
     ConsejoCorregirPreferencias,
-    // --- idioma del temporizador ---
-    TemporizadorIdiomaSinVariables,
-    TemporizadorIdiomaDistinto {
-        temporizador: Idioma,
-        sesion: Idioma,
-    },
-    TemporizadorIdiomaCoincide {
-        idioma: Idioma,
-    },
-    TemporizadorIdiomaNoDisponible,
 }

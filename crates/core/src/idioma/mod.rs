@@ -84,49 +84,27 @@ impl<'de> Deserialize<'de> for TextoExterno {
 }
 
 /// De dónde sale el idioma resuelto (lo muestra `doctor`).
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OrigenIdioma {
-    /// La preferencia guardada es explícita (`es` o `en`).
+    /// Hay un `preferencias.toml` válido con el idioma elegido.
     Preferencia,
-    /// La preferencia es `auto` y el idioma sale de una variable de entorno.
-    Variable { nombre: &'static str, valor: String },
-    /// Sin preferencia ni variables útiles: inglés.
+    /// Sin fichero de preferencias (o no válido): inglés por defecto.
     PorDefecto,
 }
 
-/// Variables de entorno de localización, de mayor a menor precedencia.
-const VARIABLES_LOCALE: [&str; 3] = ["LC_ALL", "LC_MESSAGES", "LANG"];
-
-/// Primera variable de localización con valor no vacío.
-fn variable_de_locale(entorno: &dyn Fn(&str) -> Option<String>) -> Option<(&'static str, String)> {
-    VARIABLES_LOCALE.iter().find_map(|&nombre| {
-        entorno(nombre)
-            .filter(|v| !v.is_empty())
-            .map(|v| (nombre, v))
-    })
-}
-
-/// Idioma efectivo: la preferencia explícita manda; con `auto` se mira el entorno
-/// y todo lo que no sea español (incluidos `C` y `POSIX`) es inglés.
-pub fn resolver(pref: Preferencia, entorno: &dyn Fn(&str) -> Option<String>) -> Idioma {
+/// Idioma efectivo de una preferencia.
+pub fn resolver(pref: Preferencia) -> Idioma {
     match pref {
         Preferencia::Es => Idioma::Es,
         Preferencia::En => Idioma::En,
-        Preferencia::Auto => match variable_de_locale(entorno) {
-            Some((_, valor)) if valor.split(['_', '.', '@']).next() == Some("es") => Idioma::Es,
-            _ => Idioma::En,
-        },
     }
 }
 
-/// Origen del idioma que devolvería `resolver` con los mismos argumentos.
-pub fn origen(pref: Preferencia, entorno: &dyn Fn(&str) -> Option<String>) -> OrigenIdioma {
-    match pref {
-        Preferencia::Es | Preferencia::En => OrigenIdioma::Preferencia,
-        Preferencia::Auto => match variable_de_locale(entorno) {
-            Some((nombre, valor)) => OrigenIdioma::Variable { nombre, valor },
-            None => OrigenIdioma::PorDefecto,
-        },
+/// Origen del idioma que devolvería `resolver` para esa lectura.
+pub fn origen(lectura: LecturaPreferencia) -> OrigenIdioma {
+    match lectura {
+        LecturaPreferencia::Valida(_) => OrigenIdioma::Preferencia,
+        LecturaPreferencia::Ausente | LecturaPreferencia::NoValida => OrigenIdioma::PorDefecto,
     }
 }
 
@@ -240,11 +218,9 @@ pub(crate) fn descripcion_paso_es(paso: PasoAlta) -> &'static str {
     es::progreso::descripcion(paso)
 }
 
-/// Idioma actual de la app: preferencia guardada y entorno real del proceso.
+/// Idioma actual de la app: la preferencia guardada (inglés si no hay).
 pub fn idioma_actual(rutas: &Rutas) -> Idioma {
-    resolver(leer_preferencia(rutas).preferencia(), &|nombre| {
-        std::env::var(nombre).ok()
-    })
+    resolver(leer_preferencia(rutas).preferencia())
 }
 
 #[cfg(test)]
@@ -256,70 +232,25 @@ mod tests {
     };
     use std::path::PathBuf;
 
-    fn env<'a>(pares: &'a [(&'a str, &'a str)]) -> impl Fn(&str) -> Option<String> + 'a {
-        move |k| {
-            pares
-                .iter()
-                .find(|(n, _)| *n == k)
-                .map(|(_, v)| v.to_string())
-        }
-    }
-
     #[test]
-    fn preferencia_explicita_manda() {
-        assert_eq!(
-            resolver(Preferencia::En, &env(&[("LANG", "es_ES.UTF-8")])),
-            Idioma::En
-        );
-    }
-
-    #[test]
-    fn auto_con_lang_es() {
-        for v in ["es_ES.UTF-8", "es", "es@euro", "es_MX"] {
-            assert_eq!(
-                resolver(Preferencia::Auto, &env(&[("LANG", v)])),
-                Idioma::Es,
-                "{v}"
-            );
-        }
-    }
-
-    #[test]
-    fn auto_otro_idioma_o_c_es_ingles() {
-        for v in ["en_US.UTF-8", "fr_FR", "C", "POSIX", "C.UTF-8", ""] {
-            assert_eq!(
-                resolver(Preferencia::Auto, &env(&[("LANG", v)])),
-                Idioma::En,
-                "{v}"
-            );
-        }
-        assert_eq!(resolver(Preferencia::Auto, &env(&[])), Idioma::En);
-    }
-
-    #[test]
-    fn precedencia_lc_all_lc_messages_lang() {
-        let e = env(&[("LANG", "en_US"), ("LC_MESSAGES", "es_ES"), ("LC_ALL", "")]);
-        assert_eq!(resolver(Preferencia::Auto, &e), Idioma::Es); // LC_ALL vacío se salta
+    fn la_preferencia_decide_el_idioma() {
+        assert_eq!(resolver(Preferencia::En), Idioma::En);
+        assert_eq!(resolver(Preferencia::Es), Idioma::Es);
+        assert_eq!(resolver(Preferencia::default()), Idioma::En);
     }
 
     #[test]
     fn origen_indica_de_donde_sale_el_idioma() {
         assert_eq!(
-            origen(Preferencia::Es, &env(&[("LANG", "en_US")])),
+            origen(LecturaPreferencia::Valida(Preferencia::Es)),
             OrigenIdioma::Preferencia
         );
         assert_eq!(
-            origen(
-                Preferencia::Auto,
-                &env(&[("LC_ALL", ""), ("LANG", "es_ES")])
-            ),
-            OrigenIdioma::Variable {
-                nombre: "LANG",
-                valor: "es_ES".to_string()
-            }
+            origen(LecturaPreferencia::Ausente),
+            OrigenIdioma::PorDefecto
         );
         assert_eq!(
-            origen(Preferencia::Auto, &env(&[("LANG", "")])),
+            origen(LecturaPreferencia::NoValida),
             OrigenIdioma::PorDefecto
         );
     }
@@ -1057,46 +988,9 @@ mod tests {
                 "en (preference, /c/preferencias.toml)",
             ),
             caso_doctor(
-                T::IdiomaVariable {
-                    idioma: Idioma::Es,
-                    variable: s("LANG"),
-                    valor: s("es_ES.UTF-8"),
-                },
-                "es (de LANG=es_ES.UTF-8)",
-                "es (from LANG=es_ES.UTF-8)",
-            ),
-            caso_doctor(
                 T::IdiomaPorDefecto { idioma: Idioma::En },
-                "en (por defecto: no hay LC_ALL, LC_MESSAGES ni LANG)",
-                "en (default: LC_ALL, LC_MESSAGES and LANG are not set)",
-            ),
-            caso_doctor(
-                T::ConsejoFijarIdioma,
-                "fija el idioma en Ajustes",
-                "set the language in Settings",
-            ),
-            caso_doctor(
-                T::TemporizadorIdiomaSinVariables,
-                "el temporizador no tiene LC_ALL, LC_MESSAGES ni LANG: sus avisos saldrán en inglés",
-                "the timer has no LC_ALL, LC_MESSAGES or LANG: its notices will be in English",
-            ),
-            caso_doctor(
-                T::TemporizadorIdiomaDistinto {
-                    temporizador: Idioma::En,
-                    sesion: Idioma::Es,
-                },
-                "el temporizador usa el idioma en y esta sesión es",
-                "the timer uses language en and this session es",
-            ),
-            caso_doctor(
-                T::TemporizadorIdiomaCoincide { idioma: Idioma::Es },
-                "el temporizador usa el mismo idioma que la sesión (es)",
-                "the timer uses the same language as the session (es)",
-            ),
-            caso_doctor(
-                T::TemporizadorIdiomaNoDisponible,
-                "no se pudo consultar el entorno del temporizador (systemctl no disponible o sin sesión de usuario)",
-                "could not query the timer environment (systemctl not available or no user session)",
+                "en (por defecto)",
+                "en (default)",
             ),
             caso_doctor(
                 T::IdiomaPreferenciaNoValida {

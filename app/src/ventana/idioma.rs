@@ -21,7 +21,6 @@ pub struct IdiomaDto {
 
 fn codigo_preferencia(pref: Preferencia) -> &'static str {
     match pref {
-        Preferencia::Auto => "auto",
         Preferencia::Es => "es",
         Preferencia::En => "en",
     }
@@ -36,11 +35,10 @@ fn leer_idioma(rutas: &Rutas) -> IdiomaDto {
     }
 }
 
-/// Valida `valor` (`auto`, `es` o `en`) y lo guarda como preferencia.
+/// Valida `valor` (`es` o `en`) y lo guarda como preferencia.
 fn guardar_idioma(rutas: &Rutas, valor: &str) -> Result<(), ErrorUi> {
     let idioma = idioma_actual(rutas);
     let pref = match valor {
-        "auto" => Preferencia::Auto,
         "es" => Preferencia::Es,
         "en" => Preferencia::En,
         _ => {
@@ -48,8 +46,8 @@ fn guardar_idioma(rutas: &Rutas, valor: &str) -> Result<(), ErrorUi> {
                 "datos_invalidos",
                 texto(
                     idioma,
-                    "el idioma debe ser «auto», «es» o «en»",
-                    "the language must be \"auto\", \"es\" or \"en\"",
+                    "el idioma debe ser «es» o «en»",
+                    "the language must be \"es\" or \"en\"",
                 ),
             ));
         }
@@ -98,13 +96,21 @@ mod tests {
         let leido = leer_idioma(&rutas);
         assert_eq!(leido.preferencia, "en");
         assert_eq!(leido.idioma, "en");
-        guardar_idioma(&rutas, "auto").expect("auto es válido");
-        assert_eq!(leer_idioma(&rutas).preferencia, "auto");
     }
 
     #[test]
-    fn sin_fichero_la_preferencia_es_auto() {
+    fn auto_ya_no_es_valido() {
         let (_dir, rutas) = rutas();
-        assert_eq!(leer_idioma(&rutas).preferencia, "auto");
+        let error = guardar_idioma(&rutas, "auto").expect_err("auto ya no es válido");
+        assert_eq!(error.codigo, "datos_invalidos");
+        assert!(!rutas.fichero_preferencias().exists());
+    }
+
+    #[test]
+    fn sin_fichero_el_idioma_es_ingles() {
+        let (_dir, rutas) = rutas();
+        let leido = leer_idioma(&rutas);
+        assert_eq!(leido.preferencia, "en");
+        assert_eq!(leido.idioma, "en");
     }
 }

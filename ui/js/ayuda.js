@@ -11,7 +11,7 @@ import ayudaEn from '../i18n/ayuda.en.js';
 const AYUDA = { es: ayudaEs, en: ayudaEn };
 
 function crearAyuda(ruta) {
-  const datos = (AYUDA[idioma()] ?? AYUDA.es)[ruta];
+  const datos = (AYUDA[idioma()] ?? AYUDA.en)[ruta];
   if (!datos) return null;
   return h(
     'details',
