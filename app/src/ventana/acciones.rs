@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 use std::process::Stdio;
 
-use gitmereba_core::actualizaciones::{self, ClienteGithubReleases};
+use gitmereba_core::actualizaciones::{self, ClienteGithubReleases, Instalacion};
 use gitmereba_core::config;
 use gitmereba_core::contingencia::{self, CredencialGitea, OrigenReconciliacion};
 use gitmereba_core::cuentas::{
@@ -676,7 +676,11 @@ pub async fn buscar_actualizacion(
         let busqueda = actualizaciones::buscar(&cliente)
             .await
             .map_err(|error| ErrorUi::de(&error, idioma))?;
-        Ok(RespuestaActualizacion::desde(busqueda, idioma))
+        Ok(RespuestaActualizacion::desde(
+            busqueda,
+            idioma,
+            &Instalacion::del_proceso(),
+        ))
     })
     .await
 }

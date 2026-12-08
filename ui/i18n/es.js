@@ -320,7 +320,7 @@ export default {
   'ajustes.actualizaciones.al_dia': 'Ya tienes la última versión.',
   'ajustes.actualizaciones.notas': 'Notas de la versión',
   'ajustes.actualizaciones.comandos': 'Cómo actualizar',
-  'ajustes.actualizaciones.comandos_ayuda': 'Cierra esta ventana, pega el bloque en una terminal y confirma con tu contraseña de administrador. Comprueba la suma SHA-256 del paquete antes de instalarlo.',
+  'ajustes.actualizaciones.comandos_ayuda': 'Cierra esta ventana y pega el bloque en una terminal. Comprueba la suma SHA-256 del paquete antes de instalarlo. Con el .deb te pedirá tu contraseña de administrador; con el AppImage sustituye el fichero en su sitio, sin sudo.',
   'ajustes.actualizaciones.copiar': 'Copiar',
   'ajustes.actualizaciones.copiado': 'Comandos copiados.',
   'ajustes.actualizaciones.no_copiado': 'No se pudo copiar automáticamente.',

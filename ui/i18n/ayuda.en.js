@@ -59,7 +59,7 @@ export default {
       '“LAN users” creates people who sign in with their own username instead of the administrator: they can read all the mirrors and write only to the contingency repositories. Gitea generates the password and shows it only once, when the user is created: copy it then, because gitmereba does not store it. If someone loses it, delete their user and create it again.',
       '“Remove account…” stops the sync but does not delete the repositories already cloned.',
       '“Update (verified)” downloads the Gitea version pinned by gitmereba and checks its signature before installing it.',
-      '“Check for updates” asks GitHub whether there is a new gitmereba version and gives you a block of commands to paste into a terminal (it downloads the package, checks its SHA-256 sum and installs it). The application downloads and installs nothing by itself. Close the window before installing.',
+      '“Check for updates” asks GitHub whether there is a new gitmereba version and gives you a block of commands to paste into a terminal (it downloads the package, checks its SHA-256 sum and installs the .deb or replaces the AppImage in place). The application downloads and installs nothing by itself. Close the window before installing.',
     ],
   },
   alta: {
