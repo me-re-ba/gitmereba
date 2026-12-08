@@ -9,7 +9,7 @@
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
 
-use gitmereba_core::actualizaciones::Busqueda;
+use gitmereba_core::actualizaciones::{Busqueda, Instalacion};
 use gitmereba_core::cuentas::{
     Descubrimiento, EstadoPaso, PasoAlta, ProgresoMover, ResultadoMover,
 };
@@ -41,7 +41,7 @@ pub struct RespuestaActualizacion {
 }
 
 impl RespuestaActualizacion {
-    pub fn desde(busqueda: Busqueda, idioma: Idioma) -> Self {
+    pub fn desde(busqueda: Busqueda, idioma: Idioma, instalacion: &Instalacion) -> Self {
         match busqueda {
             Busqueda::AlDia { instalada } => Self {
                 disponible: false,
@@ -54,7 +54,7 @@ impl RespuestaActualizacion {
                 disponible: true,
                 instalada: actualizacion.instalada.to_string(),
                 ultima: Some(actualizacion.ultima.to_string()),
-                bloque: Some(actualizacion.bloque(idioma)),
+                bloque: Some(actualizacion.bloque(idioma, instalacion)),
                 notas: actualizacion.notas,
             },
         }
@@ -328,6 +328,7 @@ mod tests {
                 instalada: v("1.0.0"),
             },
             Idioma::Es,
+            &Instalacion::Deb,
         );
         assert!(!al_dia.disponible);
         assert_eq!((al_dia.ultima, al_dia.bloque), (None, None));
@@ -339,6 +340,7 @@ mod tests {
                 notas: "x".to_string(),
             }),
             Idioma::En,
+            &Instalacion::Deb,
         );
         assert!(nueva.disponible);
         assert_eq!(nueva.ultima.as_deref(), Some("1.1.0"));

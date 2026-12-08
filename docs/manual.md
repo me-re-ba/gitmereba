@@ -29,12 +29,17 @@ permisos de administrador o fijar gitmereba al dock de Ubuntu, consulta
 
 En **Ajustes → Actualizaciones** pulsa **Buscar actualizaciones** (o ejecuta `gitmereba actualizar`).
 Se consulta GitHub solo en ese momento y se muestran la versión instalada, la última y sus notas.
-Si hay una nueva, aparece un bloque de comandos con el botón **Copiar**: ciérrate la ventana de
-gitmereba, pégalo en una terminal y confirma con tu contraseña. El bloque descarga el `.deb` y la
-lista `SHA256SUMS` de la release en un directorio temporal, comprueba la suma, instala con
-`sudo apt install`, muestra la versión instalada y borra el directorio temporal. Incluye, comentada,
-una línea opcional con `gh attestation verify` para comprobar también la procedencia. gitmereba no
-descarga ni instala nada por sí mismo.
+Si hay una nueva, aparece un bloque de comandos con el botón **Copiar**: cierra la ventana de
+gitmereba y pega el bloque en una terminal. El bloque descarga el paquete y la lista `SHA256SUMS`
+de la release en un directorio temporal, comprueba la suma, instala, muestra la versión instalada y
+borra el directorio temporal. Incluye, comentada, una línea opcional con `gh attestation verify`
+para comprobar también la procedencia. gitmereba no descarga ni instala nada por sí mismo.
+
+- **`.deb`:** instala con `sudo apt install`, así que te pide tu contraseña.
+- **AppImage:** descarga el AppImage nuevo y sustituye el fichero actual en la misma ruta (los
+  temporizadores de las cuentas apuntan a ella), sin `sudo`.
+- **`.tar.gz` o compilado desde el código:** el bloque es el del `.deb`; si no lo usas, vuelve a
+  instalar como se explica en [`compilar.md`](compilar.md).
 
 ## 3. Primeros pasos
 

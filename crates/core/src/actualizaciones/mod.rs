@@ -10,6 +10,7 @@ mod cliente;
 mod error;
 mod version;
 
+pub use bloque::Instalacion;
 pub use cliente::ClienteGithubReleases;
 pub use error::ErrorActualizacion;
 pub use version::Version;
@@ -56,9 +57,9 @@ pub struct Actualizacion {
 }
 
 impl Actualizacion {
-    /// Bloque de comandos para instalar `ultima`.
-    pub fn bloque(&self, idioma: Idioma) -> String {
-        bloque::generar(&self.ultima, idioma)
+    /// Bloque de comandos para instalar `ultima` según `instalacion`.
+    pub fn bloque(&self, idioma: Idioma, instalacion: &Instalacion) -> String {
+        bloque::generar(&self.ultima, idioma, instalacion)
     }
 }
 
@@ -159,7 +160,10 @@ mod tests {
         assert_eq!(a.ultima.to_string(), "1.10.0");
         assert_eq!(a.instalada.to_string(), "1.0.0");
         assert_eq!(a.notas, "Notas <b>x</b>");
-        assert!(a.bloque(Idioma::Es).contains("gitmereba_1.10.0_amd64.deb"));
+        assert!(
+            a.bloque(Idioma::Es, &Instalacion::Deb)
+                .contains("gitmereba_1.10.0_amd64.deb")
+        );
     }
 
     #[tokio::test]
