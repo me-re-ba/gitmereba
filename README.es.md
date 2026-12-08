@@ -165,7 +165,7 @@ opciones de la CLI están en español. Se agradecen contribuciones, también tra
 
 ## Estado
 
-Pre-1.0 (versión 0.12.0), en uso diario por el autor. Espera cambios. Ver
+Pre-1.0 (versión 0.13.0), en uso diario por el autor. Espera cambios. Ver
 [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Contribuir, seguridad, conducta
