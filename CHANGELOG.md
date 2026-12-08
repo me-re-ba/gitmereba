@@ -6,6 +6,8 @@ Todos los cambios relevantes de gitmereba. Formato basado en
 
 ## [Sin publicar]
 
+## [0.12.0] - 2026-12-08
+
 ### Cambiado
 
 - **Inglés por defecto**: la aplicación arranca en inglés y solo se puede elegir entre English y
@@ -174,7 +176,8 @@ Primera versión pública, bajo la licencia GPL-3.0-or-later.
   ejecutan en la CI.
 - **Paquete `.deb`** y `.tar.gz`, con `SHA256SUMS` y atestación de procedencia.
 
-[Sin publicar]: https://github.com/me-re-ba/gitmereba/compare/v0.11.0...HEAD
+[Sin publicar]: https://github.com/me-re-ba/gitmereba/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/me-re-ba/gitmereba/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/me-re-ba/gitmereba/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/me-re-ba/gitmereba/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/me-re-ba/gitmereba/compare/v0.8.1...v0.9.0
