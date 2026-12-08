@@ -102,12 +102,29 @@ pub async fn buscar_desde<C: ClienteReleases>(
     }))
 }
 
-/// Texto plano: sin retornos de carro ni caracteres de control (salvo salto y tabulador) y
-/// acotado a [`MAX_NOTAS`] caracteres.
+/// Caracteres de formato invisibles (bidi, ancho cero, guion blando) que harían que las notas
+/// parecieran otro texto.
+fn es_formato_invisible(c: char) -> bool {
+    matches!(
+        c,
+        '\u{00AD}'
+            | '\u{061C}'
+            | '\u{180E}'
+            | '\u{200B}'..='\u{200F}'
+            | '\u{202A}'..='\u{202E}'
+            | '\u{2060}'..='\u{2064}'
+            | '\u{2066}'..='\u{206F}'
+            | '\u{FEFF}'
+            | '\u{FFF9}'..='\u{FFFB}'
+    )
+}
+
+/// Texto plano: sin retornos de carro ni caracteres de control (salvo salto y tabulador) ni de
+/// formato invisibles, y acotado a [`MAX_NOTAS`] caracteres.
 fn limpiar_notas(notas: &str) -> String {
     let mut limpio: String = notas
         .chars()
-        .filter(|c| *c == '\n' || *c == '\t' || !c.is_control())
+        .filter(|c| *c == '\n' || *c == '\t' || !(c.is_control() || es_formato_invisible(*c)))
         .take(MAX_NOTAS + 1)
         .collect();
     if limpio.chars().count() > MAX_NOTAS {
@@ -210,6 +227,10 @@ mod tests {
     #[test]
     fn las_notas_se_limpian_y_acotan() {
         assert_eq!(limpiar_notas("a\r\n\u{1b}[31mb\u{7}"), "a\n[31mb");
+        assert_eq!(
+            limpiar_notas("v\u{202E}1.0\u{200B}\u{2066}x\u{2069}\u{FEFF}\u{AD}ñ"),
+            "v1.0xñ"
+        );
         let largas = limpiar_notas(&"x".repeat(MAX_NOTAS * 2));
         assert_eq!(largas.chars().count(), MAX_NOTAS + 1);
         assert!(largas.ends_with('…'));

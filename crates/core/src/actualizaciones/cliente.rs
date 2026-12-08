@@ -45,11 +45,25 @@ impl ClienteGithubReleases {
             .user_agent("gitmereba")
             .connect_timeout(TIEMPO_CONEXION)
             .timeout(TIEMPO_TOTAL)
-            .redirect(redirect::Policy::limited(3))
+            .redirect(politica_redireccion())
             .build()
             .map_err(|e| ErrorActualizacion::Red(e.without_url().to_string()))?;
         Ok(Self { cliente, url })
     }
+}
+
+/// Hasta 3 redirecciones y solo hacia `https`: una redirección a otro esquema se detiene y
+/// acaba como respuesta inesperada.
+fn politica_redireccion() -> redirect::Policy {
+    redirect::Policy::custom(|intento| {
+        if intento.previous().len() >= 3 {
+            intento.error("demasiadas redirecciones")
+        } else if intento.url().scheme() != "https" {
+            intento.stop()
+        } else {
+            intento.follow()
+        }
+    })
 }
 
 impl ClienteReleases for ClienteGithubReleases {
@@ -131,6 +145,19 @@ mod tests {
             c.ultima().await,
             Err(ErrorActualizacion::RespuestaInesperada(500))
         );
+    }
+
+    #[tokio::test]
+    async fn no_sigue_redirecciones_fuera_de_https() {
+        let (s, c) = servidor(
+            ResponseTemplate::new(302).insert_header("location", "http://127.0.0.1:9/otra"),
+        )
+        .await;
+        assert_eq!(
+            c.ultima().await,
+            Err(ErrorActualizacion::RespuestaInesperada(302))
+        );
+        drop(s);
     }
 
     #[tokio::test]
