@@ -113,6 +113,11 @@ chmod +x gitmereba_<versión>_x86_64.AppImage && ./gitmereba_<versión>_x86_64.A
 
 Deja el fichero donde está: los temporizadores de tus cuentas apuntan a él.
 
+Para actualizar, usa **Ajustes → Actualizaciones → Buscar actualizaciones** o `gitmereba actualizar`.
+gitmereba solo consulta a GitHub la última versión cuando se lo pides y te muestra un bloque de
+comandos para pegar en una terminal: descarga el `.deb` (o el AppImage) nuevo y `SHA256SUMS`,
+comprueba la suma e instala. La aplicación nunca descarga ni instala nada por sí misma.
+
 Cada versión incluye un fichero `SHA256SUMS` y una atestación de procedencia del build, para
 que compruebes que el paquete se generó desde este repositorio:
 
@@ -122,7 +127,9 @@ gh attestation verify gitmereba_<versión>_amd64.deb --repo me-re-ba/gitmereba
 ```
 
 Necesitas Linux con escritorio (probado en Ubuntu 24.04) y un llavero activo (GNOME Keyring o
-KWallet), además de un token fine-grained de GitHub con *Contents: Read* y *Metadata: Read*.
+KWallet), además de un token fine-grained de GitHub con *Contents: Read* y *Metadata: Read* (para
+clonar una organización, elígela como «Resource owner»).
+Para desinstalar el `.deb`: `sudo apt remove gitmereba` (no toca las carpetas de tus cuentas).
 Para compilar desde el código o instalar sin permisos de administrador, consulta
 [`docs/compilar.md`](docs/compilar.md).
 
@@ -136,6 +143,7 @@ gitmereba cuenta list
 gitmereba sync <usuario>               # o: gitmereba sync --todas [--simulacro]
 gitmereba status [--json]
 gitmereba doctor
+gitmereba actualizar                   # busca una versión nueva y muestra los comandos para instalarla
 gitmereba cuenta lan --login <usuario> --activar    # acceso LAN opcional (--desactivar, --estado)
 gitmereba cuenta usuario --login <usuario> --crear <nombre>   # usuario LAN (--eliminar, --listar)
 gitmereba cuenta rm <usuario>          # no borra los repositorios

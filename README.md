@@ -109,6 +109,11 @@ chmod +x gitmereba_<version>_x86_64.AppImage && ./gitmereba_<version>_x86_64.App
 
 Keep the file where it is: the sync timers of your accounts point to it.
 
+To update, use **Settings → Updates → Check for updates** or `gitmereba actualizar`. gitmereba
+only asks GitHub for the latest release when you request it and shows a block of commands for you
+to paste into a terminal: it downloads the new `.deb` (or AppImage) and `SHA256SUMS`, checks the
+sum and installs it. The app never downloads or installs anything by itself.
+
 Each release ships a `SHA256SUMS` file and a build provenance attestation, so you can check
 that the package was built from this repository:
 
@@ -120,6 +125,7 @@ gh attestation verify gitmereba_<version>_amd64.deb --repo me-re-ba/gitmereba
 You need a Linux desktop (tested on Ubuntu 24.04) with an active keyring (GNOME Keyring or
 KWallet), and a fine-grained GitHub token with *Contents: Read* and *Metadata: Read* (to clone an
 organisation, choose it as “Resource owner”).
+To uninstall the `.deb`: `sudo apt remove gitmereba` (your account folders are not touched).
 To build from source or install without root, see [`docs/compilar.md`](docs/compilar.md).
 
 ## Quick start
@@ -132,6 +138,7 @@ gitmereba cuenta list
 gitmereba sync <user>                  # or: gitmereba sync --todas [--simulacro]
 gitmereba status [--json]
 gitmereba doctor
+gitmereba actualizar                   # check for a newer version; prints the commands to install it
 gitmereba cuenta lan --login <user> --activar    # optional LAN sharing (--desactivar, --estado)
 gitmereba cuenta usuario --login <user> --crear <name>   # LAN user (--eliminar, --listar)
 gitmereba cuenta rm <user>             # does not delete the repositories
