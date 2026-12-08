@@ -58,7 +58,7 @@ export default {
       '«Usuarios de la LAN» crea personas que entran con su propio usuario en vez del administrador: leen todos los mirrors y solo pueden escribir en los repositorios de contingencia. La contraseña la genera Gitea y se muestra una única vez al crear el usuario: cópiala entonces, porque gitmereba no la guarda. Si alguien la pierde, elimina su usuario y créalo de nuevo.',
       '«Dar de baja» detiene la sincronización, pero no borra los repositorios ya clonados.',
       '«Actualizar» descarga la versión de Gitea fijada por gitmereba y comprueba su firma antes de instalarla.',
-      '«Buscar actualizaciones» consulta en GitHub si hay una versión nueva de gitmereba y te da un bloque de comandos para pegar en una terminal (descarga el paquete, comprueba su suma SHA-256 e instala). La aplicación no descarga ni instala nada por sí sola. Cierra la ventana antes de instalar.',
+      '«Buscar actualizaciones» consulta en GitHub si hay una versión nueva de gitmereba y te da un bloque de comandos para pegar en una terminal (descarga el paquete, comprueba su suma SHA-256 e instala el .deb o sustituye el AppImage en su sitio). La aplicación no descarga ni instala nada por sí sola. Cierra la ventana antes de instalar.',
     ],
   },
   alta: {

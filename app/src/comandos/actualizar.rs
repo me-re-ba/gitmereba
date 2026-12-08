@@ -1,14 +1,16 @@
 //! `gitmereba actualizar`: consulta la última release y muestra el bloque de comandos para
 //! instalarla. No descarga ni instala nada: toda la lógica vive en `gitmereba_core`.
 
-use gitmereba_core::actualizaciones::{self, Busqueda, ClienteGithubReleases, ClienteReleases};
+use gitmereba_core::actualizaciones::{
+    self, Busqueda, ClienteGithubReleases, ClienteReleases, Instalacion,
+};
 use gitmereba_core::idioma::{Idioma, Localizable};
 
 use crate::salida;
 use crate::textos_cli::TextoCli;
 
 /// Líneas de salida del resultado de una búsqueda.
-fn lineas(busqueda: &Busqueda, idioma: Idioma) -> Vec<String> {
+fn lineas(busqueda: &Busqueda, idioma: Idioma, instalacion: &Instalacion) -> Vec<String> {
     match busqueda {
         Busqueda::AlDia { instalada } => vec![
             TextoCli::ActInstalada(instalada.to_string()).texto(idioma),
@@ -27,7 +29,12 @@ fn lineas(busqueda: &Busqueda, idioma: Idioma) -> Vec<String> {
             salida.push(String::new());
             salida.push(TextoCli::ActComandos.texto(idioma));
             salida.push(String::new());
-            salida.push(actualizacion.bloque(idioma).trim_end().to_string());
+            salida.push(
+                actualizacion
+                    .bloque(idioma, instalacion)
+                    .trim_end()
+                    .to_string(),
+            );
             salida
         }
     }
@@ -37,7 +44,7 @@ async fn ejecutar_con<C: ClienteReleases>(cliente: &C, idioma: Idioma) -> u8 {
     match actualizaciones::buscar(cliente).await {
         Ok(busqueda) => {
             let mut stdout = std::io::stdout().lock();
-            for linea in lineas(&busqueda, idioma) {
+            for linea in lineas(&busqueda, idioma, &Instalacion::del_proceso()) {
                 salida::linea(&mut stdout, &linea);
             }
             0
@@ -90,7 +97,7 @@ mod tests {
         let busqueda = actualizaciones::buscar_desde(&Doble(Ok(release("v9.9.9"))), "0.1.0")
             .await
             .expect("búsqueda");
-        let texto = lineas(&busqueda, Idioma::Es).join("\n");
+        let texto = lineas(&busqueda, Idioma::Es, &Instalacion::Deb).join("\n");
         assert!(texto.contains("Versión instalada: 0.1.0"));
         assert!(texto.contains("Última versión: 9.9.9"));
         assert!(texto.contains("Cambios"));
@@ -102,7 +109,7 @@ mod tests {
         let busqueda = actualizaciones::buscar_desde(&Doble(Ok(release("v0.1.0"))), "0.1.0")
             .await
             .expect("búsqueda");
-        let texto = lineas(&busqueda, Idioma::En).join("\n");
+        let texto = lineas(&busqueda, Idioma::En, &Instalacion::Deb).join("\n");
         assert!(texto.contains("You already have the latest version."));
         assert!(!texto.contains("apt install"));
     }

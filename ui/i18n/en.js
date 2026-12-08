@@ -320,7 +320,7 @@ export default {
   'ajustes.actualizaciones.al_dia': 'You already have the latest version.',
   'ajustes.actualizaciones.notas': 'Release notes',
   'ajustes.actualizaciones.comandos': 'How to update',
-  'ajustes.actualizaciones.comandos_ayuda': 'Close this window, paste the block into a terminal and confirm with your administrator password. It checks the package SHA-256 sum before installing it.',
+  'ajustes.actualizaciones.comandos_ayuda': 'Close this window and paste the block into a terminal. It checks the package SHA-256 sum before installing it. With the .deb it asks for your administrator password; with the AppImage it replaces the file in place, without sudo.',
   'ajustes.actualizaciones.copiar': 'Copy',
   'ajustes.actualizaciones.copiado': 'Commands copied.',
   'ajustes.actualizaciones.no_copiado': 'Could not copy automatically.',

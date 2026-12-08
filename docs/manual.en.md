@@ -29,11 +29,17 @@ install without administrator rights or pin gitmereba to the Ubuntu dock, see
 In **Settings → Updates** press **Check for updates** (or run `gitmereba actualizar`). GitHub is
 queried only at that moment, and the installed version, the latest one and its notes are shown. If
 there is a newer one, a block of commands appears with a **Copy** button: close the gitmereba
-window, paste it into a terminal and confirm with your password. The block downloads the `.deb`
-and the release's `SHA256SUMS` list into a temporary directory, checks the sum, installs with
-`sudo apt install`, prints the installed version and removes the temporary directory. It includes,
-commented out, an optional `gh attestation verify` line to check the provenance too. gitmereba
-does not download or install anything by itself.
+window and paste the block into a terminal. The block downloads the package and the release's
+`SHA256SUMS` list into a temporary directory, checks the sum, installs, prints the installed
+version and removes the temporary directory. It includes, commented out, an optional
+`gh attestation verify` line to check the provenance too. gitmereba does not download or
+install anything by itself.
+
+- **`.deb`:** installs with `sudo apt install`, so it asks for your password.
+- **AppImage:** downloads the new AppImage and replaces the current file at the same path (the
+  accounts' sync timers point to it), without `sudo`.
+- **`.tar.gz` or built from source:** the block is the `.deb` one; if you do not use it,
+  reinstall as explained in [`compilar.md`](compilar.md) (in Spanish).
 
 ## 3. Getting started
 

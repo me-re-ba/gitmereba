@@ -56,15 +56,25 @@ fn ruta_ejecutable_persistente_con(
     appimage: Option<OsString>,
     actual: impl FnOnce() -> std::io::Result<PathBuf>,
 ) -> std::io::Result<PathBuf> {
-    if let Some(valor) = appimage {
-        let ruta = PathBuf::from(valor);
-        let sin_control = !ruta.to_string_lossy().chars().any(char::is_control);
-        let es_fichero = std::fs::metadata(&ruta).is_ok_and(|m| m.is_file());
-        if ruta.is_absolute() && sin_control && es_fichero {
-            return Ok(ruta);
-        }
+    match appimage_valida(appimage) {
+        Some(ruta) => Ok(ruta),
+        None => actual(),
     }
-    actual()
+}
+
+/// Ruta del fichero `.AppImage` en ejecución, si el proceso corre como AppImage y la
+/// variable `APPIMAGE` es válida (ver [`ruta_ejecutable_persistente`]).
+pub fn ruta_appimage() -> Option<PathBuf> {
+    appimage_valida(std::env::var_os("APPIMAGE"))
+}
+
+/// `APPIMAGE` solo vale si es absoluta, sin caracteres de control y apunta a un fichero
+/// regular existente.
+fn appimage_valida(appimage: Option<OsString>) -> Option<PathBuf> {
+    let ruta = PathBuf::from(appimage?);
+    let sin_control = !ruta.to_string_lossy().chars().any(char::is_control);
+    let es_fichero = std::fs::metadata(&ruta).is_ok_and(|m| m.is_file());
+    (ruta.is_absolute() && sin_control && es_fichero).then_some(ruta)
 }
 
 /// Auxiliar de WebKitGTK que delata una compilación AppImage, relativo a `usr`. Es la ruta

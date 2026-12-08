@@ -12,7 +12,8 @@ Todos los cambios relevantes de gitmereba. Formato basado en
   `gitmereba actualizar` consultan la última release de GitHub (solo al pedirlo, sin token) y
   muestran la versión instalada, la última, las notas en texto plano y un bloque de comandos para
   pegar en la terminal: descarga el `.deb` y `SHA256SUMS` a un directorio temporal, comprueba la
-  suma, instala con `sudo apt install` y limpia. La etiqueta de la release se valida con un patrón
+  suma, instala con `sudo apt install` y limpia. Si gitmereba se ejecuta como AppImage, el bloque
+  descarga el AppImage nuevo y sustituye el fichero en su misma ruta, sin `sudo`. La etiqueta de la release se valida con un patrón
   estricto (`vN.N.N`) y el bloque solo se construye con esa versión validada; las prereleases y los
   borradores se ignoran. La aplicación no descarga ni instala nada por sí misma.
 
