@@ -36,6 +36,8 @@ export default {
   'tema.claro': 'Theme: light',
   'tema.oscuro': 'Theme: dark',
   'tema.cambiar': '{etiqueta}. Press to change.',
+  'idioma.boton.texto': 'ES',
+  'idioma.boton.titulo': 'Cambiar a español (switch to Spanish)',
   'ajustes.idioma.etiqueta': 'Interface language',
   'ajustes.idioma.es': 'Español',
   'ajustes.idioma.en': 'English',

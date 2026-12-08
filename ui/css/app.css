@@ -222,12 +222,14 @@ ul.section { list-style: none; padding: 0; }
 .gap-sm { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
 
 /* ---- Ajustes tras la revisión visual ------------------------------------------ */
-/* El conmutador de tema vive sobre la barra verde botella: usa los tokens de la barra. */
+/* Los conmutadores de idioma y tema viven sobre la barra verde botella: usan los tokens de la barra. */
+#nav-idioma-slot .btn,
 #nav-tema-slot .btn {
   color: var(--nav-fg);
   border-color: color-mix(in srgb, var(--nav-fg) 35%, transparent);
   background: transparent;
 }
+#nav-idioma-slot .btn:hover,
 #nav-tema-slot .btn:hover { background: color-mix(in srgb, var(--nav-fg) 12%, transparent); }
 
 /* Cuatro contadores siempre en una fila dentro de la tarjeta de cuenta. */

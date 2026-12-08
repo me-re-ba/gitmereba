@@ -2,6 +2,7 @@ import { api } from './api.js';
 import { crearConmutadorTema } from './tema.js';
 import { iniciarRouter } from './router.js';
 import { iniciarI18n, t } from './i18n.js';
+import { crearConmutadorIdioma } from './conmutador_idioma.js';
 
 // Funciones y no textos: el idioma se fija al arrancar, después de cargar este módulo.
 const ETIQUETAS_ESTADO_GITHUB = {
@@ -55,6 +56,7 @@ async function pintarVersionPie() {
 async function iniciar() {
   iniciarI18n(await resolverIdioma());
 
+  document.getElementById('nav-idioma-slot').append(crearConmutadorIdioma());
   document.getElementById('nav-tema-slot').append(crearConmutadorTema());
 
   const enlaces = document.querySelectorAll('.nav-links a[data-ruta]');

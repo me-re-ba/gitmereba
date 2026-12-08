@@ -329,8 +329,10 @@ mensajes de la línea de órdenes y las notificaciones.
 
 - **Idioma por defecto.** gitmereba arranca en inglés. No sigue al idioma del sistema ni lee
   `LC_ALL`, `LC_MESSAGES` o `LANG`.
-- **Cambiarlo.** En **Ajustes → Idioma de la interfaz** elige entre *English* y *Español*. La
-  elección se guarda en `$XDG_CONFIG_HOME/gitmereba/preferencias.toml` (por defecto
+- **Cambiarlo.** Pulsa el botón **EN**/**ES** de la barra superior, junto al del tema, o elige
+  entre *English* y *Español* en **Ajustes → Idioma de la interfaz**. Si hay cambios sin guardar
+  en Ajustes, primero guárdalos o descártalos. La elección se guarda en
+  `$XDG_CONFIG_HOME/gitmereba/preferencias.toml` (por defecto
   `~/.config/gitmereba/preferencias.toml`).
 - **Comprobarlo.** `gitmereba doctor` muestra el idioma en uso y de dónde sale (el fichero de
   preferencias o el valor por defecto).

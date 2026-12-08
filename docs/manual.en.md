@@ -334,8 +334,10 @@ help and messages, and the notifications.
 
 - **Default language.** gitmereba starts in English. It does not follow the system language
   and does not read `LC_ALL`, `LC_MESSAGES` or `LANG`.
-- **Changing it.** In **Settings → Interface language** choose between *English* and *Español*.
-  The choice is saved in `$XDG_CONFIG_HOME/gitmereba/preferencias.toml` (by default
+- **Changing it.** Press the **EN**/**ES** button in the top bar, next to the theme button, or
+  choose between *English* and *Español* in **Settings → Interface language**. If Settings has
+  unsaved changes, save or discard them first. The choice is saved in
+  `$XDG_CONFIG_HOME/gitmereba/preferencias.toml` (by default
   `~/.config/gitmereba/preferencias.toml`).
 - **Checking it.** `gitmereba doctor` shows the language in use and where it comes from
   (the preference file or the default).

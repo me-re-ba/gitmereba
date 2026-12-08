@@ -3,6 +3,7 @@ import { h, pintar, avisar, ocupar, barraProgreso } from '../dom.js';
 import { crearConmutadorTema } from '../tema.js';
 import { navegar } from '../router.js';
 import { t } from '../i18n.js';
+import { cambiarIdioma, registrarCambiosSinGuardar } from '../conmutador_idioma.js';
 import { panelLan } from './lan.js';
 
 function dialogoRotarToken(login) {
@@ -157,9 +158,6 @@ function confirmarMover(login, origen, destino) {
   });
 }
 
-/** Dice si el formulario de la cuenta tiene cambios sin guardar; lo fija `panelCuenta`. */
-let hayCambiosSinGuardar = () => false;
-
 async function panelCuenta(contenedor, login, recargarCuentas) {
   const datos = await api.ajustesLeer(login);
   const cuenta = datos.cuenta;
@@ -187,7 +185,8 @@ async function panelCuenta(contenedor, login, recargarCuentas) {
   const instantanea = () =>
     JSON.stringify([campoIntervalo.value, campoForks.checked, campoOrganizaciones.value, campoCarpeta.value]);
   let base = instantanea();
-  hayCambiosSinGuardar = () => instantanea() !== base;
+  // Solo cuenta mientras el formulario esté en pantalla: al salir de Ajustes ya no hay nada que perder.
+  registrarCambiosSinGuardar(() => campoIntervalo.isConnected && instantanea() !== base);
 
   pintar(
     contenedor,
@@ -345,19 +344,7 @@ async function filaIdioma() {
     {
       id: 'sel-idioma',
       onChange: async () => {
-        if (hayCambiosSinGuardar()) {
-          // Recargar descartaría lo editado: se deja el idioma como estaba.
-          selector.value = guardada;
-          avisar(t('ajustes.idioma.cambios_sin_guardar'), 'error');
-          return;
-        }
-        try {
-          await api.fijarIdioma(selector.value);
-          globalThis.location.reload();
-        } catch (error) {
-          selector.value = guardada;
-          avisar(t('ajustes.idioma.error', { mensaje: error?.mensaje ?? error }), 'error');
-        }
+        if (!(await cambiarIdioma(selector.value))) selector.value = guardada;
       },
     },
     h('option', { value: 'es' }, t('ajustes.idioma.es')),
