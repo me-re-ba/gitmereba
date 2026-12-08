@@ -160,7 +160,7 @@ CLI subcommands and flags are in Spanish. Contributions, including translations,
 
 ## Status
 
-Pre-1.0 (version 0.12.0), used daily by the author. Expect changes. See
+Pre-1.0 (version 0.13.0), used daily by the author. Expect changes. See
 [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Contributing, security, conduct
