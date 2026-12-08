@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use clap::CommandFactory;
 use gitmereba_core::almacen::{Almacen, ErrorAlmacen};
 use gitmereba_core::config::Rutas;
-use gitmereba_core::idioma::{Idioma, Localizable, Preferencia, resolver};
+use gitmereba_core::idioma::{Idioma, Localizable};
 
 use crate::cli::{Cli, Comando};
 use crate::cli_idioma;
@@ -82,8 +82,8 @@ pub(crate) fn construir_rutas(datos: Option<&Path>) -> Rutas {
             Ok(rutas) => rutas,
             Err(error) => {
                 let mut stderr = std::io::stderr().lock();
-                // Sin HOME no hay fichero de preferencias: el idioma sale solo del entorno.
-                let idioma = resolver(Preferencia::Auto, &|nombre| std::env::var(nombre).ok());
+                // Sin HOME no hay fichero de preferencias: inglés por defecto.
+                let idioma = Idioma::En;
                 let _ = writeln!(stderr, "error: {}", error.localizar(idioma));
                 // No hay HOME: no hay una raíz razonable. Se usa el directorio actual
                 // para que los comandos sigan pudiendo ejecutarse (y fallar con un

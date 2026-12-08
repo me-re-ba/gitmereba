@@ -34,9 +34,8 @@ pub use servicio::{
     generar_unidad, instalar_unidad, nombre_unidad, parar, pid_principal, reiniciar_si_activa,
 };
 pub use temporizador::{
-    ParametrosTemporizador, borrar_unidades, deshabilitar_temporizador, entorno_gestor_systemd,
-    escribir_temporizador, generar_servicio_sync, generar_timer_sync, habilitar_temporizador,
-    instalar_temporizador, nombre_servicio_sync, nombre_timer_sync, reiniciar_temporizador,
-    servicio_sync_activo,
+    ParametrosTemporizador, borrar_unidades, deshabilitar_temporizador, escribir_temporizador,
+    generar_servicio_sync, generar_timer_sync, habilitar_temporizador, instalar_temporizador,
+    nombre_servicio_sync, nombre_timer_sync, reiniciar_temporizador, servicio_sync_activo,
 };
 pub use usuarios::{UsuarioGitea, borrar_usuario, crear_usuario, listar_usuarios};

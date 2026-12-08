@@ -334,11 +334,11 @@ async function panelCuenta(contenedor, login, recargarCuentas) {
 
 /** Fila con el selector de idioma: guarda la preferencia y recarga la ventana. */
 async function filaIdioma() {
-  let guardada = 'auto';
+  let guardada = 'en';
   try {
     guardada = (await api.idioma()).preferencia;
   } catch {
-    // Sin dato del backend: se muestra «Automático».
+    // Sin dato del backend: se muestra English.
   }
   const selector = h(
     'select',
@@ -360,7 +360,6 @@ async function filaIdioma() {
         }
       },
     },
-    h('option', { value: 'auto' }, t('ajustes.idioma.auto')),
     h('option', { value: 'es' }, t('ajustes.idioma.es')),
     h('option', { value: 'en' }, t('ajustes.idioma.en')),
   );

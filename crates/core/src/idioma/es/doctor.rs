@@ -14,7 +14,6 @@ pub(crate) fn nombre(n: &NombreComprobacion) -> String {
         NombreComprobacion::PerfilApparmor => "perfil-apparmor".to_string(),
         NombreComprobacion::Cuentas => "cuentas".to_string(),
         NombreComprobacion::Idioma => "idioma".to_string(),
-        NombreComprobacion::IdiomaTemporizador => "idioma-temporizador".to_string(),
         NombreComprobacion::Cuenta { login, parte } => {
             let parte = match parte {
                 ParteCuenta::Carpeta => "carpeta",
@@ -313,43 +312,12 @@ pub(crate) fn texto(t: &TextoDoctor) -> String {
         TextoDoctor::IdiomaPreferencia { idioma, ruta } => {
             format!("{} (preferencia, {})", idioma.codigo(), ruta.display())
         }
-        TextoDoctor::IdiomaVariable {
-            idioma,
-            variable,
-            valor,
-        } => format!("{} (de {variable}={valor})", idioma.codigo()),
-        TextoDoctor::IdiomaPorDefecto { idioma } => format!(
-            "{} (por defecto: no hay LC_ALL, LC_MESSAGES ni LANG)",
-            idioma.codigo()
-        ),
-        TextoDoctor::ConsejoFijarIdioma => "fija el idioma en Ajustes".to_string(),
+        TextoDoctor::IdiomaPorDefecto { idioma } => format!("{} (por defecto)", idioma.codigo()),
         TextoDoctor::IdiomaPreferenciaNoValida { idioma, ruta } => format!(
             "no se pudo interpretar «{}»; idioma en uso: {}",
             ruta.display(),
             idioma.codigo()
         ),
-        TextoDoctor::TemporizadorIdiomaSinVariables => "el temporizador no tiene LC_ALL, \
-             LC_MESSAGES ni LANG: sus avisos saldrán en inglés"
-            .to_string(),
-        TextoDoctor::TemporizadorIdiomaDistinto {
-            temporizador,
-            sesion,
-        } => format!(
-            "el temporizador usa el idioma {} y esta sesión {}",
-            temporizador.codigo(),
-            sesion.codigo()
-        ),
-        TextoDoctor::TemporizadorIdiomaCoincide { idioma } => {
-            format!(
-                "el temporizador usa el mismo idioma que la sesión ({})",
-                idioma.codigo()
-            )
-        }
-        TextoDoctor::TemporizadorIdiomaNoDisponible => {
-            "no se pudo consultar el entorno del temporizador (systemctl no disponible o \
-             sin sesión de usuario)"
-                .to_string()
-        }
         TextoDoctor::ConsejoCorregirPreferencias => {
             "corrige o borra el fichero, o fija el idioma en Ajustes".to_string()
         }

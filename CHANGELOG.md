@@ -6,6 +6,15 @@ Todos los cambios relevantes de gitmereba. Formato basado en
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **Inglés por defecto**: la aplicación arranca en inglés y solo se puede elegir entre English y
+  Español en **Ajustes → Idioma de la interfaz**. Desaparece «Automático (sistema)»: ya no sigue
+  al idioma del sistema ni lee `LC_ALL`, `LC_MESSAGES` o `LANG`. Quien tuviera «automático» con
+  el sistema en español verá inglés hasta elegir Español en Ajustes (un `preferencias.toml` con
+  `idioma = "auto"` se lee como inglés). `gitmereba doctor` ya no avisa por el idioma por
+  defecto y se retira la comprobación del idioma del temporizador.
+
 ## [0.11.0] - 2026-12-08
 
 ### Añadido

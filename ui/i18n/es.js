@@ -37,7 +37,6 @@ export default {
   'tema.oscuro': 'Tema: oscuro',
   'tema.cambiar': '{etiqueta}. Pulsa para cambiar.',
   'ajustes.idioma.etiqueta': 'Idioma de la interfaz',
-  'ajustes.idioma.auto': 'Automático (sistema)',
   'ajustes.idioma.es': 'Español',
   'ajustes.idioma.en': 'English',
   'ajustes.idioma.cambios_sin_guardar': 'Guarda o descarta los cambios antes de cambiar el idioma.',

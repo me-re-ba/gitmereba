@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<a class="skip-link" href="#contenido" data-i18n="nav.saltar">Saltar al contenido</a>
+<a class="skip-link" href="#contenido" data-i18n="nav.saltar">Skip to content</a>
 
 <header class="nav">
   <div class="nav-inner">
@@ -19,23 +19,23 @@
       <span class="brand-mark" aria-hidden="true"><span class="brand-mark-letra">g</span></span>
       <span class="brand-text">
         <span class="wordmark">gitmereba</span>
-        <span class="app-name" data-i18n="nav.marca">clon local de GitHub</span>
+        <span class="app-name" data-i18n="nav.marca">local GitHub clone</span>
       </span>
     </span>
 
-    <nav class="nav-links" aria-label="Vistas de la aplicación" data-i18n-aria-label="nav.vistas">
-      <a href="#/resumen" data-ruta="resumen" data-i18n="nav.resumen">Resumen</a>
-      <a href="#/repositorios" data-ruta="repositorios" data-i18n="nav.repositorios">Repositorios</a>
-      <a href="#/contingencia" data-ruta="contingencia" data-i18n="nav.contingencia">Contingencia</a>
-      <a href="#/actividad" data-ruta="actividad" data-i18n="nav.actividad">Actividad</a>
-      <a href="#/ajustes" data-ruta="ajustes" data-i18n="nav.ajustes">Ajustes</a>
+    <nav class="nav-links" aria-label="Application views" data-i18n-aria-label="nav.vistas">
+      <a href="#/resumen" data-ruta="resumen" data-i18n="nav.resumen">Summary</a>
+      <a href="#/repositorios" data-ruta="repositorios" data-i18n="nav.repositorios">Repositories</a>
+      <a href="#/contingencia" data-ruta="contingencia" data-i18n="nav.contingencia">Contingency</a>
+      <a href="#/actividad" data-ruta="actividad" data-i18n="nav.actividad">Activity</a>
+      <a href="#/ajustes" data-ruta="ajustes" data-i18n="nav.ajustes">Settings</a>
     </nav>
 
     <div class="nav-spacer"></div>
 
     <div class="estado-github" role="status">
       <span id="estado-github-punto" class="dot"></span>
-      <span id="estado-github-texto" class="small" data-i18n="github.comprobando">Comprobando GitHub…</span>
+      <span id="estado-github-texto" class="small" data-i18n="github.comprobando">Checking GitHub…</span>
     </div>
 
     <span id="nav-tema-slot"></span>
@@ -51,8 +51,8 @@
   <div class="foot-inner">
     <div class="foot-brand">
       <span class="wordmark">gitmereba</span>
-      <p data-i18n="pie.privacidad">Todo ocurre en este equipo: nada sale a la red salvo hacia GitHub y tu Gitea local.</p>
-      <p class="foot-version"><span id="pie-version"></span><a href="#/acerca" data-i18n="pie.acerca">Acerca de</a></p>
+      <p data-i18n="pie.privacidad">Everything happens on this machine: nothing leaves it except traffic to GitHub and your local Gitea.</p>
+      <p class="foot-version"><span id="pie-version"></span><a href="#/acerca" data-i18n="pie.acerca">About</a></p>
     </div>
   </div>
 </footer>

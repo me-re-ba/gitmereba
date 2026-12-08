@@ -11,7 +11,7 @@ import en from '../i18n/en.js';
 const DICCIONARIOS = { es, en };
 // `en-GB` y no `en-US`: fechas día-mes y 24 horas, lo más cercano al formato español.
 const LOCALES = { es: 'es-ES', en: 'en-GB' };
-const IDIOMA_POR_DEFECTO = 'es';
+const IDIOMA_POR_DEFECTO = 'en';
 
 const OPCIONES_FECHA = {
   day: '2-digit',
